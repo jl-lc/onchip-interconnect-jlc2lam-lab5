@@ -1,0 +1,33 @@
+****************************************
+Report : Averaged Power
+	-nosplit
+Design : torus
+Version: P-2019.03-SP3
+Date   : Sat Jul 12 17:52:04 2025
+****************************************
+
+
+
+  Attributes
+  ----------
+      i  -  Including register clock pin internal power
+      u  -  User defined power group
+
+                        Internal  Switching  Leakage    Total
+Power Group             Power     Power      Power      Power   (     %)  Attrs
+--------------------------------------------------------------------------------
+clock_network             13.6164    1.6258 2.467e-05   15.2422 (88.65%)  i
+register                   1.1791    0.2179 5.009e-04    1.3974 ( 8.13%)  
+combinational              0.4415    0.1132 3.206e-04    0.5549 ( 3.23%)  
+sequential                 0.0000    0.0000    0.0000    0.0000 ( 0.00%)  
+memory                     0.0000    0.0000    0.0000    0.0000 ( 0.00%)  
+io_pad                     0.0000    0.0000    0.0000    0.0000 ( 0.00%)  
+black_box                  0.0000    0.0000    0.0000    0.0000 ( 0.00%)  
+
+  Net Switching Power  =    1.9568   (11.38%)
+  Cell Internal Power  =   15.2369   (88.61%)
+  Cell Leakage Power   = 8.462e-04   ( 0.00%)
+                         ---------
+Total Power            =   17.1945  (100.00%)
+
+1
