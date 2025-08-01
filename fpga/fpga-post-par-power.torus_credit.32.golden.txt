@@ -1,8 +1,8 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
 -------------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version     : Vivado v.2024.2 (lin64) Build 5239630 Fri Nov 08 22:34:34 MST 2024
-| Date             : Sat Jul 12 17:47:53 2025
-| Host             : tantive4 running 64-bit AlmaLinux release 8.10 (Cerulean Leopard)
+| Date             : Thu Jul 31 20:20:30 2025
+| Host             : uwing running 64-bit Ubuntu 24.04.2 LTS
 | Command          : report_power -file fpga-post-par-power.torus_credit.32.3.2.2.txt
 | Design           : torus_credit
 | Device           : xc7z020clg400-1
@@ -30,18 +30,18 @@ Table of Contents
 ----------
 
 +--------------------------+-----------------------------------------+
-| Total On-Chip Power (W)  | 0.189                                   |
+| Total On-Chip Power (W)  | 17.828 (Junction temp exceeded!)        |
 | Design Power Budget (W)  | Unspecified*                            |
 | Power Budget Margin (W)  | NA                                      |
-| Dynamic (W)              | 0.086                                   |
-| Device Static (W)        | 0.104                                   |
+| Dynamic (W)              | 16.790                                  |
+| Device Static (W)        | 1.038                                   |
 | Effective TJA (C/W)      | 11.5                                    |
-| Max Ambient (C)          | 82.8                                    |
-| Junction Temperature (C) | 27.2                                    |
+| Max Ambient (C)          | 0.0                                     |
+| Junction Temperature (C) | 125.0                                   |
 | Confidence Level         | Medium                                  |
 | Setting File             | ---                                     |
 | Simulation Activity File | torus_credit_D_W32_VC_W3_X_W2_Y_W2.saif |
-| Design Nets Matched      | 0%   (37/15102)                         |
+| Design Nets Matched      | 16%   (2515/15689)                      |
 +--------------------------+-----------------------------------------+
 * Specify Design Power Budget using, set_operating_conditions -design_power_budget <value in Watts>
 
@@ -53,15 +53,15 @@ Table of Contents
 | On-Chip                  | Power (W) | Used     | Available | Utilization (%) |
 +--------------------------+-----------+----------+-----------+-----------------+
 | Clocks                   |     0.030 |        3 |       --- |             --- |
-| Slice Logic              |     0.023 |    15324 |       --- |             --- |
-|   LUT as Logic           |     0.021 |     5459 |     53200 |           10.26 |
-|   LUT as Distributed RAM |     0.001 |     2304 |     17400 |           13.24 |
-|   Register               |    <0.001 |     3416 |    106400 |            3.21 |
-|   F7/F8 Muxes            |    <0.001 |        5 |     53200 |           <0.01 |
+| Slice Logic              |     8.569 |    15901 |       --- |             --- |
+|   LUT as Logic           |     7.549 |     5876 |     53200 |           11.05 |
+|   Register               |     0.991 |     3072 |    106400 |            2.89 |
+|   LUT as Distributed RAM |     0.029 |     2304 |     17400 |           13.24 |
+|   F7/F8 Muxes            |    <0.001 |       18 |     53200 |            0.03 |
 |   Others                 |     0.000 |      225 |       --- |             --- |
-| Signals                  |     0.033 |    11804 |       --- |             --- |
-| Static Power             |     0.104 |          |           |                 |
-| Total                    |     0.189 |          |           |                 |
+| Signals                  |     8.191 |    11149 |       --- |             --- |
+| Static Power             |     1.038 |          |           |                 |
+| Total                    |    17.828 |          |           |                 |
 +--------------------------+-----------+----------+-----------+-----------------+
 
 
@@ -71,8 +71,8 @@ Table of Contents
 +-----------+-------------+-----------+-------------+------------+-------------+-------------+------------+
 | Source    | Voltage (V) | Total (A) | Dynamic (A) | Static (A) | Powerup (A) | Budget (A)  | Margin (A) |
 +-----------+-------------+-----------+-------------+------------+-------------+-------------+------------+
-| Vccint    |       1.000 |     0.093 |       0.086 |      0.008 |       NA    | Unspecified | NA         |
-| Vccaux    |       1.800 |     0.010 |       0.000 |      0.010 |       NA    | Unspecified | NA         |
+| Vccint    |       1.000 |    17.089 |      16.790 |      0.299 |       NA    | Unspecified | NA         |
+| Vccaux    |       1.800 |     0.100 |       0.000 |      0.100 |       NA    | Unspecified | NA         |
 | Vcco33    |       3.300 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
 | Vcco25    |       2.500 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
 | Vcco18    |       1.800 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
@@ -80,11 +80,11 @@ Table of Contents
 | Vcco135   |       1.350 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
 | Vcco12    |       1.200 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
 | Vccaux_io |       1.800 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
-| Vccbram   |       1.000 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| Vccbram   |       1.000 |     0.026 |       0.000 |      0.026 |       NA    | Unspecified | NA         |
 | MGTAVcc   |       1.000 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
 | MGTAVtt   |       1.200 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
 | MGTVccaux |       1.800 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
-| Vccpint   |       1.000 |     0.017 |       0.000 |      0.017 |       NA    | Unspecified | NA         |
+| Vccpint   |       1.000 |     0.473 |       0.000 |      0.473 |       NA    | Unspecified | NA         |
 | Vccpaux   |       1.800 |     0.010 |       0.000 |      0.010 |       NA    | Unspecified | NA         |
 | Vccpll    |       1.800 |     0.003 |       0.000 |      0.003 |       NA    | Unspecified | NA         |
 | Vcco_ddr  |       1.500 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
@@ -144,63 +144,163 @@ Table of Contents
 3.1 By Hierarchy
 ----------------
 
-+----------------------+-----------+
-| Name                 | Power (W) |
-+----------------------+-----------+
-| torus_credit         |     0.086 |
-|   ys[0].xs[0].switch |     0.006 |
-|     north_conn_rx    |     0.002 |
-|     west_conn_rx     |     0.002 |
-|   ys[0].xs[1].switch |     0.005 |
-|     north_conn_rx    |     0.002 |
-|     west_conn_rx     |     0.002 |
-|       arb            |     0.001 |
-|   ys[0].xs[2].switch |     0.005 |
-|     north_conn_rx    |     0.002 |
-|     west_conn_rx     |     0.002 |
-|       arb            |     0.001 |
-|   ys[0].xs[3].switch |     0.005 |
-|     north_conn_rx    |     0.002 |
-|     west_conn_rx     |     0.002 |
-|   ys[1].xs[0].switch |     0.005 |
-|     north_conn_rx    |     0.002 |
-|     west_conn_rx     |     0.002 |
-|       arb            |     0.001 |
-|   ys[1].xs[1].switch |     0.004 |
-|     north_conn_rx    |     0.002 |
-|     west_conn_rx     |     0.002 |
-|   ys[1].xs[2].switch |     0.005 |
-|     north_conn_rx    |     0.002 |
-|     west_conn_rx     |     0.002 |
-|   ys[1].xs[3].switch |     0.005 |
-|     north_conn_rx    |     0.002 |
-|     west_conn_rx     |     0.002 |
-|   ys[2].xs[0].switch |     0.005 |
-|     north_conn_rx    |     0.002 |
-|     west_conn_rx     |     0.002 |
-|   ys[2].xs[1].switch |     0.005 |
-|     north_conn_rx    |     0.002 |
-|     west_conn_rx     |     0.003 |
-|       arb            |     0.001 |
-|   ys[2].xs[2].switch |     0.005 |
-|     north_conn_rx    |     0.002 |
-|     west_conn_rx     |     0.002 |
-|   ys[2].xs[3].switch |     0.004 |
-|     north_conn_rx    |     0.002 |
-|     west_conn_rx     |     0.002 |
-|   ys[3].xs[0].switch |     0.005 |
-|     north_conn_rx    |     0.002 |
-|     west_conn_rx     |     0.002 |
-|   ys[3].xs[1].switch |     0.004 |
-|     north_conn_rx    |     0.002 |
-|     west_conn_rx     |     0.002 |
-|   ys[3].xs[2].switch |     0.006 |
-|     north_conn_rx    |     0.002 |
-|     west_conn_rx     |     0.003 |
-|       arb            |     0.001 |
-|   ys[3].xs[3].switch |     0.005 |
-|     north_conn_rx    |     0.002 |
-|     west_conn_rx     |     0.002 |
-+----------------------+-----------+
++-------------------------------+-----------+
+| Name                          | Power (W) |
++-------------------------------+-----------+
+| torus_credit                  |    16.790 |
+|   ys[0].xs[0].cli             |     0.519 |
+|     regulator                 |     0.031 |
+|   ys[0].xs[0].switch          |     0.579 |
+|     east_conn_tx              |     0.056 |
+|     north_conn_rx             |     0.017 |
+|       arb                     |     0.014 |
+|     south_conn_tx             |     0.010 |
+|     west_conn_rx              |     0.121 |
+|       arb                     |     0.118 |
+|   ys[0].xs[1].cli             |     0.495 |
+|     regulator                 |     0.037 |
+|   ys[0].xs[1].switch          |     0.571 |
+|     east_conn_tx              |     0.006 |
+|     north_conn_rx             |     0.137 |
+|       arb                     |     0.134 |
+|     south_conn_tx             |     0.009 |
+|     west_conn_rx              |     0.112 |
+|       arb                     |     0.110 |
+|   ys[0].xs[2].cli             |     0.498 |
+|     regulator                 |     0.038 |
+|   ys[0].xs[2].switch          |     0.543 |
+|     east_conn_tx              |     0.007 |
+|     north_conn_rx             |     0.104 |
+|       arb                     |     0.101 |
+|     south_conn_tx             |     0.009 |
+|     west_conn_rx              |     0.122 |
+|       arb                     |     0.119 |
+|   ys[0].xs[3].cli             |     0.508 |
+|     regulator                 |     0.036 |
+|   ys[0].xs[3].switch          |     0.603 |
+|     east_conn_tx              |     0.006 |
+|     north_conn_rx             |     0.112 |
+|       arb                     |     0.109 |
+|     south_conn_tx             |     0.011 |
+|     west_conn_rx              |     0.125 |
+|       arb                     |     0.122 |
+|       gen_vc_logic[0].vc_fifo |     0.001 |
+|   ys[1].xs[0].cli             |     0.466 |
+|     regulator                 |     0.032 |
+|   ys[1].xs[0].switch          |     0.498 |
+|     east_conn_tx              |     0.038 |
+|     north_conn_rx             |     0.023 |
+|       arb                     |     0.021 |
+|     south_conn_tx             |     0.015 |
+|     west_conn_rx              |     0.134 |
+|       arb                     |     0.132 |
+|   ys[1].xs[1].cli             |     0.429 |
+|     regulator                 |     0.032 |
+|   ys[1].xs[1].switch          |     0.515 |
+|     east_conn_tx              |     0.009 |
+|     north_conn_rx             |     0.075 |
+|       arb                     |     0.072 |
+|     south_conn_tx             |     0.012 |
+|     west_conn_rx              |     0.118 |
+|       arb                     |     0.115 |
+|   ys[1].xs[2].cli             |     0.502 |
+|     regulator                 |     0.031 |
+|   ys[1].xs[2].switch          |     0.542 |
+|     east_conn_tx              |     0.006 |
+|     north_conn_rx             |     0.085 |
+|       arb                     |     0.083 |
+|     south_conn_tx             |     0.010 |
+|     west_conn_rx              |     0.120 |
+|       arb                     |     0.117 |
+|       gen_vc_logic[0].vc_fifo |     0.001 |
+|   ys[1].xs[3].cli             |     0.481 |
+|     regulator                 |     0.046 |
+|   ys[1].xs[3].switch          |     0.511 |
+|     east_conn_tx              |     0.007 |
+|     north_conn_rx             |     0.100 |
+|       arb                     |     0.097 |
+|     south_conn_tx             |     0.015 |
+|     west_conn_rx              |     0.068 |
+|       arb                     |     0.065 |
+|       gen_vc_logic[0].vc_fifo |     0.001 |
+|       gen_vc_logic[1].vc_fifo |     0.001 |
+|   ys[2].xs[0].cli             |     0.476 |
+|     regulator                 |     0.045 |
+|   ys[2].xs[0].switch          |     0.521 |
+|     east_conn_tx              |     0.042 |
+|     north_conn_rx             |     0.040 |
+|       arb                     |     0.038 |
+|     south_conn_tx             |     0.010 |
+|     west_conn_rx              |     0.140 |
+|       arb                     |     0.137 |
+|   ys[2].xs[1].cli             |     0.452 |
+|     regulator                 |     0.031 |
+|   ys[2].xs[1].switch          |     0.490 |
+|     east_conn_tx              |     0.006 |
+|     north_conn_rx             |     0.101 |
+|       arb                     |     0.098 |
+|     south_conn_tx             |     0.010 |
+|     west_conn_rx              |     0.100 |
+|       arb                     |     0.097 |
+|   ys[2].xs[2].cli             |     0.506 |
+|     regulator                 |     0.034 |
+|   ys[2].xs[2].switch          |     0.560 |
+|     east_conn_tx              |     0.005 |
+|     north_conn_rx             |     0.122 |
+|       arb                     |     0.120 |
+|     south_conn_tx             |     0.009 |
+|     west_conn_rx              |     0.112 |
+|       arb                     |     0.109 |
+|   ys[2].xs[3].cli             |     0.491 |
+|     regulator                 |     0.028 |
+|   ys[2].xs[3].switch          |     0.496 |
+|     east_conn_tx              |     0.009 |
+|     north_conn_rx             |     0.123 |
+|       arb                     |     0.120 |
+|     south_conn_tx             |     0.008 |
+|     west_conn_rx              |     0.054 |
+|       arb                     |     0.051 |
+|   ys[3].xs[0].cli             |     0.517 |
+|     regulator                 |     0.044 |
+|   ys[3].xs[0].switch          |     0.576 |
+|     east_conn_tx              |     0.057 |
+|     north_conn_rx             |     0.037 |
+|       arb                     |     0.034 |
+|     south_conn_tx             |     0.012 |
+|     west_conn_rx              |     0.142 |
+|       arb                     |     0.140 |
+|   ys[3].xs[1].cli             |     0.509 |
+|     regulator                 |     0.040 |
+|   ys[3].xs[1].switch          |     0.513 |
+|     east_conn_tx              |     0.005 |
+|     north_conn_rx             |     0.076 |
+|       arb                     |     0.074 |
+|     south_conn_tx             |     0.009 |
+|     west_conn_rx              |     0.115 |
+|       arb                     |     0.112 |
+|   ys[3].xs[2].cli             |     0.462 |
+|     regulator                 |     0.040 |
+|   ys[3].xs[2].switch          |     0.548 |
+|     east_conn_tx              |     0.009 |
+|     north_conn_rx             |     0.075 |
+|       arb                     |     0.072 |
+|       gen_vc_logic[1].vc_fifo |     0.001 |
+|       gen_vc_logic[2].vc_fifo |     0.001 |
+|     south_conn_tx             |     0.014 |
+|     west_conn_rx              |     0.123 |
+|       arb                     |     0.120 |
+|   ys[3].xs[3].cli             |     0.517 |
+|     regulator                 |     0.041 |
+|   ys[3].xs[3].switch          |     0.557 |
+|     east_conn_tx              |     0.007 |
+|     north_conn_rx             |     0.085 |
+|       arb                     |     0.082 |
+|       gen_vc_logic[0].vc_fifo |     0.001 |
+|       gen_vc_logic[1].vc_fifo |     0.001 |
+|     south_conn_tx             |     0.010 |
+|     west_conn_rx              |     0.122 |
+|       arb                     |     0.119 |
+|       gen_vc_logic[0].vc_fifo |     0.001 |
++-------------------------------+-----------+
 
 

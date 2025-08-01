@@ -1,8 +1,8 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
 -------------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version     : Vivado v.2024.2 (lin64) Build 5239630 Fri Nov 08 22:34:34 MST 2024
-| Date             : Sat Jul 12 17:43:37 2025
-| Host             : tantive4 running 64-bit AlmaLinux release 8.10 (Cerulean Leopard)
+| Date             : Thu Jul 31 20:15:50 2025
+| Host             : uwing running 64-bit Ubuntu 24.04.2 LTS
 | Command          : report_power -file fpga-post-par-power.torus_bp.32.3.2.2.txt
 | Design           : torus_bp
 | Device           : xc7z020clg400-1
@@ -30,18 +30,18 @@ Table of Contents
 ----------
 
 +--------------------------+-------------------------------------+
-| Total On-Chip Power (W)  | 35.939 (Junction temp exceeded!)    |
+| Total On-Chip Power (W)  | 46.107 (Junction temp exceeded!)    |
 | Design Power Budget (W)  | Unspecified*                        |
 | Power Budget Margin (W)  | NA                                  |
-| Dynamic (W)              | 34.902                              |
+| Dynamic (W)              | 45.069                              |
 | Device Static (W)        | 1.038                               |
 | Effective TJA (C/W)      | 11.5                                |
 | Max Ambient (C)          | 0.0                                 |
 | Junction Temperature (C) | 125.0                               |
-| Confidence Level         | Medium                              |
+| Confidence Level         | High                                |
 | Setting File             | ---                                 |
 | Simulation Activity File | torus_bp_D_W32_VC_W3_X_W2_Y_W2.saif |
-| Design Nets Matched      | 18%   (1187/6434)                   |
+| Design Nets Matched      | 30%   (1987/6667)                   |
 +--------------------------+-------------------------------------+
 * Specify Design Power Budget using, set_operating_conditions -design_power_budget <value in Watts>
 
@@ -52,14 +52,14 @@ Table of Contents
 +----------------+-----------+----------+-----------+-----------------+
 | On-Chip        | Power (W) | Used     | Available | Utilization (%) |
 +----------------+-----------+----------+-----------+-----------------+
-| Clocks         |     0.018 |        3 |       --- |             --- |
-| Slice Logic    |     7.210 |     6513 |       --- |             --- |
-|   LUT as Logic |     6.083 |     2031 |     53200 |            3.82 |
-|   Register     |     1.127 |     3120 |    106400 |            2.93 |
+| Clocks         |     0.015 |        3 |       --- |             --- |
+| Slice Logic    |    12.870 |     6746 |       --- |             --- |
+|   LUT as Logic |    11.439 |     2247 |     53200 |            4.22 |
+|   Register     |     1.431 |     3136 |    106400 |            2.95 |
 |   Others       |     0.000 |       81 |       --- |             --- |
-| Signals        |    27.674 |     5515 |       --- |             --- |
+| Signals        |    32.185 |     5242 |       --- |             --- |
 | Static Power   |     1.038 |          |           |                 |
-| Total          |    35.939 |          |           |                 |
+| Total          |    46.107 |          |           |                 |
 +----------------+-----------+----------+-----------+-----------------+
 
 
@@ -69,7 +69,7 @@ Table of Contents
 +-----------+-------------+-----------+-------------+------------+-------------+-------------+------------+
 | Source    | Voltage (V) | Total (A) | Dynamic (A) | Static (A) | Powerup (A) | Budget (A)  | Margin (A) |
 +-----------+-------------+-----------+-------------+------------+-------------+-------------+------------+
-| Vccint    |       1.000 |    35.200 |      34.902 |      0.299 |       NA    | Unspecified | NA         |
+| Vccint    |       1.000 |    45.368 |      45.069 |      0.299 |       NA    | Unspecified | NA         |
 | Vccaux    |       1.800 |     0.100 |       0.000 |      0.100 |       NA    | Unspecified | NA         |
 | Vcco33    |       3.300 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
 | Vcco25    |       2.500 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
@@ -95,17 +95,17 @@ Table of Contents
 1.3 Confidence Level
 --------------------
 
-+-----------------------------+------------+------------------------------------------------+------------------------------------------------------------------------------------------------------------+
-| User Input Data             | Confidence | Details                                        | Action                                                                                                     |
-+-----------------------------+------------+------------------------------------------------+------------------------------------------------------------------------------------------------------------+
-| Design implementation state | High       | Design is routed                               |                                                                                                            |
-| Clock nodes activity        | High       | User specified more than 95% of clocks         |                                                                                                            |
-| I/O nodes activity          | High       | User specified more than 95% of inputs         |                                                                                                            |
-| Internal nodes activity     | Medium     | User specified less than 25% of internal nodes | Provide missing internal nodes activity with simulation results or by editing the "By Resource Type" views |
-| Device models               | High       | Device models are Production                   |                                                                                                            |
-|                             |            |                                                |                                                                                                            |
-| Overall confidence level    | Medium     |                                                |                                                                                                            |
-+-----------------------------+------------+------------------------------------------------+------------------------------------------------------------------------------------------------------------+
++-----------------------------+------------+------------------------------------------------+--------+
+| User Input Data             | Confidence | Details                                        | Action |
++-----------------------------+------------+------------------------------------------------+--------+
+| Design implementation state | High       | Design is routed                               |        |
+| Clock nodes activity        | High       | User specified more than 95% of clocks         |        |
+| I/O nodes activity          | High       | User specified more than 95% of inputs         |        |
+| Internal nodes activity     | High       | User specified more than 25% of internal nodes |        |
+| Device models               | High       | Device models are Production                   |        |
+|                             |            |                                                |        |
+| Overall confidence level    | High       |                                                |        |
++-----------------------------+------------+------------------------------------------------+--------+
 
 
 2. Settings
@@ -145,87 +145,87 @@ Table of Contents
 +----------------------+-----------+
 | Name                 | Power (W) |
 +----------------------+-----------+
-| torus_bp             |    34.902 |
-|   ys[0].xs[0].cli    |     0.008 |
-|     regulator        |     0.008 |
-|   ys[0].xs[0].switch |     2.619 |
-|     s0               |     0.147 |
-|     s1               |     0.126 |
-|   ys[0].xs[1].cli    |     0.008 |
-|     regulator        |     0.008 |
-|   ys[0].xs[1].switch |     2.345 |
-|     s0               |     0.148 |
-|     s1               |     0.136 |
-|   ys[0].xs[2].cli    |     0.008 |
-|     regulator        |     0.008 |
-|   ys[0].xs[2].switch |     2.556 |
-|     s0               |     0.118 |
-|     s1               |     0.133 |
-|   ys[0].xs[3].cli    |     0.003 |
-|     regulator        |     0.003 |
-|   ys[0].xs[3].switch |     2.333 |
-|     s0               |     0.135 |
-|     s1               |     0.136 |
-|   ys[1].xs[0].cli    |     0.004 |
-|     regulator        |     0.003 |
-|   ys[1].xs[0].switch |     2.043 |
-|     s0               |     0.133 |
-|     s1               |     0.124 |
-|   ys[1].xs[1].cli    |     0.008 |
-|     regulator        |     0.008 |
-|   ys[1].xs[1].switch |     1.811 |
-|     s0               |     0.122 |
-|     s1               |     0.139 |
-|   ys[1].xs[2].cli    |     0.004 |
-|     regulator        |     0.003 |
-|   ys[1].xs[2].switch |     2.007 |
-|     s0               |     0.122 |
-|     s1               |     0.116 |
-|   ys[1].xs[3].cli    |     0.003 |
-|     regulator        |     0.003 |
-|   ys[1].xs[3].switch |     1.799 |
-|     s0               |     0.133 |
-|     s1               |     0.102 |
-|   ys[2].xs[0].cli    |     0.008 |
-|     regulator        |     0.008 |
-|   ys[2].xs[0].switch |     2.352 |
-|     s0               |     0.119 |
-|     s1               |     0.133 |
-|   ys[2].xs[1].cli    |     0.008 |
-|     regulator        |     0.008 |
-|   ys[2].xs[1].switch |     2.315 |
-|     s0               |     0.116 |
-|     s1               |     0.124 |
-|   ys[2].xs[2].cli    |     0.008 |
-|     regulator        |     0.008 |
-|   ys[2].xs[2].switch |     2.595 |
-|     s0               |     0.139 |
-|     s1               |     0.123 |
-|   ys[2].xs[3].cli    |     0.008 |
-|     regulator        |     0.008 |
-|   ys[2].xs[3].switch |     2.364 |
-|     s0               |     0.140 |
-|     s1               |     0.132 |
-|   ys[3].xs[0].cli    |     0.009 |
-|     regulator        |     0.008 |
-|   ys[3].xs[0].switch |     2.049 |
-|     s0               |     0.127 |
-|     s1               |     0.113 |
-|   ys[3].xs[1].cli    |     0.009 |
-|     regulator        |     0.008 |
-|   ys[3].xs[1].switch |     1.854 |
-|     s0               |     0.155 |
-|     s1               |     0.121 |
-|   ys[3].xs[2].cli    |     0.008 |
-|     regulator        |     0.008 |
-|   ys[3].xs[2].switch |     1.931 |
-|     s0               |     0.113 |
-|     s1               |     0.130 |
-|   ys[3].xs[3].cli    |     0.004 |
-|     regulator        |     0.003 |
-|   ys[3].xs[3].switch |     1.820 |
-|     s0               |     0.147 |
-|     s1               |     0.115 |
+| torus_bp             |    45.069 |
+|   ys[0].xs[0].cli    |     0.450 |
+|     regulator        |     0.018 |
+|   ys[0].xs[0].switch |     2.682 |
+|     s0               |     0.238 |
+|     s1               |     0.208 |
+|   ys[0].xs[1].cli    |     0.484 |
+|     regulator        |     0.022 |
+|   ys[0].xs[1].switch |     2.430 |
+|     s0               |     0.271 |
+|     s1               |     0.209 |
+|   ys[0].xs[2].cli    |     0.512 |
+|     regulator        |     0.022 |
+|   ys[0].xs[2].switch |     2.862 |
+|     s0               |     0.250 |
+|     s1               |     0.208 |
+|   ys[0].xs[3].cli    |     0.437 |
+|     regulator        |     0.023 |
+|   ys[0].xs[3].switch |     2.462 |
+|     s0               |     0.265 |
+|     s1               |     0.208 |
+|   ys[1].xs[0].cli    |     0.435 |
+|     regulator        |     0.024 |
+|   ys[1].xs[0].switch |     2.309 |
+|     s0               |     0.252 |
+|     s1               |     0.221 |
+|   ys[1].xs[1].cli    |     0.466 |
+|     regulator        |     0.030 |
+|   ys[1].xs[1].switch |     1.952 |
+|     s0               |     0.238 |
+|     s1               |     0.184 |
+|   ys[1].xs[2].cli    |     0.445 |
+|     regulator        |     0.019 |
+|   ys[1].xs[2].switch |     2.250 |
+|     s0               |     0.238 |
+|     s1               |     0.146 |
+|   ys[1].xs[3].cli    |     0.411 |
+|     regulator        |     0.026 |
+|   ys[1].xs[3].switch |     1.976 |
+|     s0               |     0.234 |
+|     s1               |     0.215 |
+|   ys[2].xs[0].cli    |     0.484 |
+|     regulator        |     0.029 |
+|   ys[2].xs[0].switch |     2.652 |
+|     s0               |     0.247 |
+|     s1               |     0.171 |
+|   ys[2].xs[1].cli    |     0.465 |
+|     regulator        |     0.026 |
+|   ys[2].xs[1].switch |     2.370 |
+|     s0               |     0.261 |
+|     s1               |     0.195 |
+|   ys[2].xs[2].cli    |     0.469 |
+|     regulator        |     0.027 |
+|   ys[2].xs[2].switch |     2.830 |
+|     s0               |     0.252 |
+|     s1               |     0.208 |
+|   ys[2].xs[3].cli    |     0.455 |
+|     regulator        |     0.028 |
+|   ys[2].xs[3].switch |     2.488 |
+|     s0               |     0.254 |
+|     s1               |     0.195 |
+|   ys[3].xs[0].cli    |     0.491 |
+|     regulator        |     0.029 |
+|   ys[3].xs[0].switch |     2.207 |
+|     s0               |     0.237 |
+|     s1               |     0.209 |
+|   ys[3].xs[1].cli    |     0.427 |
+|     regulator        |     0.025 |
+|   ys[3].xs[1].switch |     1.858 |
+|     s0               |     0.221 |
+|     s1               |     0.182 |
+|   ys[3].xs[2].cli    |     0.480 |
+|     regulator        |     0.020 |
+|   ys[3].xs[2].switch |     2.168 |
+|     s0               |     0.207 |
+|     s1               |     0.208 |
+|   ys[3].xs[3].cli    |     0.459 |
+|     regulator        |     0.024 |
+|   ys[3].xs[3].switch |     1.914 |
+|     s0               |     0.241 |
+|     s1               |     0.178 |
 +----------------------+-----------+
 
 
