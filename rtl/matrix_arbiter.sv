@@ -15,5 +15,20 @@ module matrix_arbiter #(
 );
 
 // your matrix arbiter here
+logic [REQUEST_LINES-1:0] high_bit;
+
+always_comb begin
+  high_bit = '0;
+  for (int ii = REQUEST_LINES-1; ii >= 0; ii--) begin
+    if (~en & req[ii]) begin
+      high_bit[ii] = 1'b1;
+      break;
+    end
+  end
+end
+
+always_ff @(posedge clk) begin
+  grant <= rst ? '0 : high_bit;
+end
 
 endmodule : matrix_arbiter

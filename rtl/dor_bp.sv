@@ -44,8 +44,103 @@ module dor_bp #(
     output logic i_ack
 );
 
-
 // Your lab3 code here
+localparam [X_W-1:0] XX = X[X_W-1:0];
+localparam [Y_W-1:0] YY = Y[Y_W-1:0];
+
+logic n_dest, w_dest, i_dest; 
+logic c_n2s, c_w2s, c_w2e, c_i2s, c_i2e; // control signals
+logic cs_b;
+
+assign n_dest = n_x == XX & n_y == YY;
+assign w_dest = w_x == XX & w_y == YY;
+assign i_dest = i_x == XX & i_y == YY;
+
+assign c_w2e = w_x != XX;
+assign c_i2e = i_x != XX;
+
+assign cs_b = client_b | s_b; // cannot differentiate the south port bp
+
+always_comb begin
+  e_v   = 0;
+  s_v   = 0;
+  o_v   = 0;
+  n2s   = 0;
+  w2s   = 0;
+  w2e   = 0;
+  i_ack = 0;  
+  w_b   = 0;
+  n_b   = 0;
+
+  unique case (1'b1)
+    n_v: begin
+      if (cs_b)
+        n_b = 1;
+      else begin
+        s_v = ~n_dest;
+        o_v =  n_dest;
+        n2s = 1;
+      end
+
+      if (w_v) begin
+        if (e_b & c_w2e | ~c_w2e)
+          w_b = 1;
+        else begin
+          e_v = c_w2e;
+          w2e = c_w2e;
+        end
+        
+        if (i_v) begin
+          if (~e_b & c_i2e) begin
+            e_v = 1;
+            i_ack = ~c_w2e;
+          end
+        end
+      end
+      else if (i_v) begin
+        if (~(e_b & c_i2e | ~c_i2e)) begin
+          i_ack = 1;
+          e_v   = 1; // only if PE goes east
+        end
+      end
+    end
+
+    w_v: begin
+      if (e_b & c_w2e | cs_b & ~c_w2e)
+        w_b = 1;
+      else if (c_w2e) begin
+        e_v = 1;
+        w2e = 1;
+      end
+      else if (~c_w2e) begin
+        s_v = ~w_dest;
+        o_v =  w_dest;
+        w2s = 1;
+      end
+
+      if (i_v) begin
+        if (c_w2e & ~cs_b & ~c_i2e) begin
+          i_ack = 1;
+          s_v   = ~i_dest;
+          o_v   = i_dest;
+        end
+        else if (~c_w2e & ~e_b & c_i2e) begin
+          i_ack = 1;
+          e_v   = 1;
+        end
+      end
+    end
+
+    i_v: begin
+      if (~(e_b & c_i2e | cs_b & ~c_i2e)) begin
+        e_v   =  c_i2e;
+        s_v   = ~c_i2e & ~i_dest;
+        o_v   = ~c_i2e &  i_dest;
+        i_ack = 1;
+      end
+    end
+  endcase
+end
 
 endmodule
 

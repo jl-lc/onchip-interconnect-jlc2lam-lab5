@@ -18,11 +18,11 @@ module client #(
     input  logic i_ack,
 
     output logic i_v,
-    output logic [VC_W-1:0] i_vc,
+    output logic [VC_W-1:0] i_vc, // TODO
     output logic [X_W-1:0]  i_x,
     output logic [Y_W-1:0]  i_y,
     output logic [D_W-1:0]  i_data,
-    output logic [VC_W-1:0] i_b,
+    output logic [VC_W-1:0] i_b, // TODO
 
     output logic done,
 
@@ -64,15 +64,76 @@ module client #(
     logic waiting_for_ack;
 
     // Your Lab4 code here
+    token_bucket #(.SIGMA(SIGMA), .RATE(RATE)) regulator (
+        .clk(clk),
+        .rst(rst),
+        .consume(consume),
+        .token_available(token_avail)
+    );
 
-    // Add following condition to your always block carefully to check if you have sent all packets into your lab4 logic
-// if(i_ack) begin
-//   if(packet_num == N_PACKETS) begin
-//     done_r <= 1;
-//   end
-// end
+    // 1. write combinational assign statement for consume logic.
+    // assign consume = token_avail & (~waiting_for_ack | i_ack);
+    assign consume = token_avail & (~waiting_for_ack | i_ack) & packet_num < N_PACKETS;
+    
+    logic i_v_r;
+    logic [X_W-1:0] i_x_r;
+    logic [Y_W-1:0] i_y_r;
+    logic [D_W-1:0] i_d_r;
+
+    logic done_r;
+    
+    always @(posedge clk) begin
+        if(rst) begin
+            i_v_r <= 0;
+            i_x_r <= 0;
+            i_y_r <= 0;
+            i_d_r <= 0;
+            waiting_for_ack <= 0;
+            packet_num <= 0;
+            done_r <= 0;
+            i_b <= 0;
+            i_vc <= 0;
+        end else begin
+            // 2. write your sequntial code here
+            i_v_r           <= consume ? 1 : i_ack ? 0 : i_v_r;
+            i_x_r           <= consume ? packets[packet_num]`x : i_x_r;
+            i_y_r           <= consume ? packets[packet_num]`y : i_y_r;
+            i_d_r           <= consume ? packets[packet_num]`d : i_d_r;
+            waiting_for_ack <= consume ? 1 : i_ack ? 0 : waiting_for_ack;
+            packet_num      <= consume ? packet_num + 1 : packet_num;
+            // i_b             <= consume ? packets[packet_num]`vc : i_b;
+            i_vc            <= consume ? packets[packet_num]`vc : i_vc;
+
+            if(i_ack) begin
+              if(packet_num == N_PACKETS) begin
+                done_r <= 1;
+              end
+            end
+
+            // do not delete this section
+            if(consume) begin
+                $fwrite(__TEST_trace_fd,"A,%0d,%x,%x,%x\n",cycle_num,packets[packet_num]`x,packets[packet_num]`y,packets[packet_num]`d);
+            end
+
+            if(i_ack) begin
+                $fwrite(__TEST_trace_fd,"S,%0d,%x,%x,%x\n",cycle_num-1,i_x_r,i_y_r,i_d_r);
+            end
+
+            if(o_v) begin
+                $fwrite(__TEST_trace_fd,"R,%0d,%x,%x,%x\n",cycle_num,o_x,o_y,o_data);
+            end
+        end
+    end
+    
+    assign i_v = i_v_r;
+    assign i_x = i_x_r;
+    assign i_y = i_y_r;
+    assign i_data = i_d_r;
 
     assign done   = done_r;
 endmodule
 
-
+`undef vc
+`undef x
+`undef y
+`undef d

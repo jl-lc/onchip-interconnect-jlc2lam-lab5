@@ -3,20 +3,17 @@
 module client #(parameter SIGMA = 3, parameter RATE = 20, parameter VC_W = 3, parameter X_W = 2, parameter Y_W = 2, parameter X= 2,  parameter Y= 2, parameter D_W = 32, parameter N_PACKETS = 128, parameter X_MAX = 1 << X_W, parameter Y_MAX = 1 << Y_W) (clk, rst, i_ack, i_v, i_vc, i_x, i_y, i_data, i_b, done, o_v, o_x, o_y, o_data);
   wire [2:0] _00_;
   wire [1:0] _01_;
-  wire [31:0] _02_;
-  wire [1:0] _03_;
-  wire [31:0] _04_;
-  wire [31:0] _05_;
-  wire _06_;
-  wire _07_;
-  wire _08_;
-  wire [1:0] _09_;
+  wire [1:0] _02_;
+  wire [31:0] _03_;
+  wire _04_;
+  wire _05_;
+  wire [1:0] _06_;
   input clk;
   wire clk;
   wire consume;
   output done;
   wire done;
-  reg done_r;
+  wire done_r;
   input i_ack;
   wire i_ack;
   output [2:0] i_b;
@@ -51,33 +48,27 @@ module client #(parameter SIGMA = 3, parameter RATE = 20, parameter VC_W = 3, pa
   reg waiting_for_ack;
   assign _00_ = { consume, consume, consume } + { o_data[0], o_data[0], o_data[0] };
   assign _01_ = i_ack + o_v;
-  assign _02_ = { 30'h00000000, _09_ } + 32'd2;
-  assign _03_ = o_y + consume;
-  assign _04_ = { 30'h00000000, _03_ } + 32'd2;
-  assign consume = token_avail & _07_;
-  assign _05_ = o_data & { o_v, o_v, o_v, o_v, o_v, o_v, o_v, o_v, o_v, o_v, o_v, o_v, o_v, o_v, o_v, o_v, o_v, o_v, o_v, o_v, o_v, o_v, o_v, o_v, o_v, o_v, o_v, o_v, o_v, o_v, o_v, o_v };
+  assign _02_ = o_y + consume;
+  assign consume = token_avail & _05_;
+  assign _03_ = o_data & { o_v, o_v, o_v, o_v, o_v, o_v, o_v, o_v, o_v, o_v, o_v, o_v, o_v, o_v, o_v, o_v, o_v, o_v, o_v, o_v, o_v, o_v, o_v, o_v, o_v, o_v, o_v, o_v, o_v, o_v, o_v, o_v };
   always @(posedge clk)
     if (rst) i_d_r <= 32'd0;
-    else if (_07_) i_d_r <= _05_;
-  always @(posedge clk)
-    if (rst) done_r <= 1'h0;
-    else if (_07_) done_r <= _08_;
+    else if (_05_) i_d_r <= _03_;
   always @(posedge clk)
     if (rst) waiting_for_ack <= 1'h0;
-    else if (_07_) waiting_for_ack <= consume;
+    else if (_05_) waiting_for_ack <= consume;
   always @(posedge clk)
     if (rst) i_vc_r <= 3'h0;
-    else if (_07_) i_vc_r <= _00_;
+    else if (_05_) i_vc_r <= _00_;
   always @(posedge clk)
     if (rst) i_x_r <= 2'h0;
-    else if (_07_) i_x_r <= _02_[1:0];
+    else if (_05_) i_x_r <= _06_;
   always @(posedge clk)
     if (rst) i_y_r <= 2'h0;
-    else if (_07_) i_y_r <= _04_[1:0];
-  assign _06_ = ! waiting_for_ack;
-  assign _07_ = _06_ | i_ack;
-  assign _08_ = o_v | i_ack;
-  assign _09_ = o_x ^ _01_;
+    else if (_05_) i_y_r <= _02_;
+  assign _04_ = ! waiting_for_ack;
+  assign _05_ = _04_ | i_ack;
+  assign _06_ = o_x ^ _01_;
   token_bucket #(
     .RATE(32'sd20),
     .SIGMA(32'sd3)
@@ -87,7 +78,8 @@ module client #(parameter SIGMA = 3, parameter RATE = 20, parameter VC_W = 3, pa
     .rst(rst),
     .token_available(token_avail)
   );
-  assign done = done_r;
+  assign done = 1'h0;
+  assign done_r = 1'h0;
   assign i_b = { 2'h0, waiting_for_ack };
   assign i_data = i_d_r;
   assign i_v = waiting_for_ack;

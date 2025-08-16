@@ -4,9 +4,10 @@
  * Module Definition
  * --------------------------------------------------------------------------------------------- */
 
-module allocator #(
+module rr_arbiter #(
     parameter REQUEST_LINES = 3
 ) (
+    input logic rst,
     input logic clk,
     input logic en,                      // should a request be processed
     input logic [REQUEST_LINES-1:0]     req,  // 1 to make requests
@@ -17,10 +18,10 @@ reg [2*REQUEST_LINES-1:0] grant_base;
 
 generate
 
-if(WIDTH == 1) begin
+if(REQUEST_LINES == 1) begin
     assign grant = req;
 end
-else if(WIDTH == 2) begin
+else if(REQUEST_LINES == 2) begin
     reg [1:0] next;
 
     always @(posedge clk) begin
@@ -71,4 +72,4 @@ end
 
 endgenerate
 
-endmodule : credit_bp_rx
+endmodule

@@ -1,4 +1,4 @@
-module shadow_logic_combi #(
+module shadow_reg #(
     parameter D_W = 32
 ) (
     input logic clk,
@@ -12,29 +12,49 @@ module shadow_logic_combi #(
     output logic o_v,
     output logic [D_W-1:0] o_d
 );
-    logic s_v_r, o_b_r;
-    logic [D_W-1:0] s_d_r;
-    always @(posedge clk) begin
-	    if(rst) begin
-		    o_b_r <= 1'b0;
-		    s_v_r <= 1'b0;
-	    end else begin
-		    o_b_r <= o_b;
-            // if no backpressure, then the contents of shadow logicister will
-            // become invalid
-            if(!o_b) begin
-                s_v_r <= 1'b0;
-            end
-		    else if(!o_b_r) begin
-                // if previously backpressured, and currently backpressured
-                // then that means that we still have not accepted our packet
-			    s_v_r <= i_v;
-			    s_d_r <= i_d;
-		    end
-	    end
-    end
 
-    assign o_v = (o_b_r) ? s_v_r : i_v;
-    assign o_d = (o_b_r) ? s_d_r : i_d;
-    assign i_b = o_b_r;
+    logic s_v;
+    logic [D_W-1:0] s_d;
+    always @(posedge clk) begin
+      if(rst) begin
+        o_v <= 1'b0;
+        o_d <= {D_W{1'b0}};
+        s_v <= 1'b0;
+        s_d <= {D_W{1'b0}};
+        i_b <= 1'b0;
+      end else begin
+
+        if(s_v) begin
+          i_b <= 1'b1;
+        end else begin
+          i_b <= o_b;
+        end
+
+        // capture shadow data
+        if(i_v && ~i_b && o_b) begin
+          s_v <= i_v;
+          s_d <= i_d;
+        end else if(s_v && ~o_b) begin
+          s_v <= 1'b0;
+        end
+
+        // drive output
+        if(~o_b) begin
+          if(s_v) begin
+            o_v <= 1'b1;
+            o_d <= s_d;
+          end else if (i_v && ~i_b) begin
+            o_v <= 1'b1;
+            o_d <= i_d;
+          end else begin
+            o_v <= 1'b0;
+          end
+        end else begin
+          //if(!i_v && !s_v) begin
+          //  o_v <= 1'b0;
+          //end
+        end
+      end
+    end
 endmodule
+

@@ -1,0 +1,141 @@
+VERSION 5.7 ;
+BUSBITCHARS "[]" ;
+DIVIDERCHAR "/" ;
+
+PROPERTYDEFINITIONS
+  MACRO oaTaper STRING ;
+  MACRO CatenaDesignType STRING ;
+END PROPERTYDEFINITIONS
+
+MACRO torus_xbar_1b
+  CLASS CORE ;
+  ORIGIN -0.4 -0.38 ;
+  FOREIGN torus_xbar_1b 0.4 0.38 ;
+  SIZE 5.48 BY 2.205 ;
+  SYMMETRY X Y ;
+  SITE core ;
+  PIN wi
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M1 ;
+        RECT 1.215 0.89 1.305 1.11 ;
+    END
+  END wi
+  PIN vss
+    DIRECTION INPUT ;
+    USE GROUND ;
+    PORT
+      LAYER M1 ;
+        RECT 0.64 0.38 5.64 0.71 ;
+    END
+  END vss
+  PIN w2e
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M1 ;
+        RECT 1.045 1.2 1.215 1.29 ;
+        RECT 1.085 1.2 1.175 1.37 ;
+    END
+  END w2e
+  PIN eo
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M1 ;
+        RECT 0.955 0.89 1.045 1.11 ;
+    END
+  END eo
+  PIN pi
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M2 ;
+        RECT 1.69 0.95 1.87 1.05 ;
+        RECT 1.73 0.73 1.83 1.05 ;
+        RECT 0.69 0.73 1.83 0.83 ;
+        RECT 0.65 0.95 0.83 1.05 ;
+        RECT 0.69 0.73 0.79 1.05 ;
+      LAYER M1 ;
+        RECT 1.73 0.91 1.83 1.09 ;
+        RECT 1.735 0.89 1.825 1.11 ;
+        RECT 0.69 0.91 0.79 1.09 ;
+        RECT 0.695 0.89 0.785 1.11 ;
+      LAYER VIA1 ;
+        RECT 0.69 0.95 0.79 1.05 ;
+        RECT 1.73 0.95 1.83 1.05 ;
+    END
+  END pi
+  PIN p2e
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M1 ;
+        RECT 0.785 1.2 0.955 1.29 ;
+        RECT 0.825 1.2 0.915 1.37 ;
+    END
+  END p2e
+  PIN p2s
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M1 ;
+        RECT 1.565 1.2 1.735 1.29 ;
+        RECT 1.605 1.2 1.695 1.37 ;
+    END
+  END p2s
+  PIN so
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M2 ;
+        RECT 1.47 1.135 2.07 1.235 ;
+        RECT 1.97 0.93 2.07 1.235 ;
+        RECT 1.96 0.91 2.06 1.09 ;
+        RECT 1.47 0.91 1.57 1.235 ;
+      LAYER M1 ;
+        RECT 1.96 0.91 2.06 1.09 ;
+        RECT 1.965 0.89 2.055 1.11 ;
+        RECT 1.43 0.95 1.61 1.05 ;
+        RECT 1.475 0.89 1.565 1.11 ;
+      LAYER VIA1 ;
+        RECT 1.47 0.95 1.57 1.05 ;
+        RECT 1.96 0.95 2.06 1.05 ;
+    END
+  END so
+  PIN w2s
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M1 ;
+        RECT 1.305 1.2 1.475 1.29 ;
+        RECT 1.345 1.2 1.435 1.37 ;
+    END
+  END w2s
+  PIN ni
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M1 ;
+        RECT 2.225 0.89 2.315 1.11 ;
+    END
+  END ni
+  PIN n2s
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER M1 ;
+        RECT 2.055 1.2 2.225 1.29 ;
+        RECT 2.095 1.2 2.185 1.37 ;
+    END
+  END n2s
+  OBS
+    LAYER M1 ;
+      RECT 0.64 2.18 5.64 2.51 ;
+  END
+  PROPERTY oaTaper "virtuosoDefaultSetup" ;
+  PROPERTY CatenaDesignType "deviceLevel" ;
+END torus_xbar_1b
+
+END LIBRARY

@@ -14,7 +14,7 @@ module torus_credit #(
     input  logic rst,
     output logic out_v,
     output logic [D_W-1:0] out,
-    output done
+    output logic done
 );
 
 
@@ -31,61 +31,195 @@ module torus_credit #(
     `define yp1 ((y+1)%Y_MAX)
 
     // XY + PE connections
+    (* keep = "true" *)
     logic `Msg i [X_MAX][Y_MAX];
-    logic `Msg s [X_MAX][Y_MAX];
+    // logic `Msg s [X_MAX][Y_MAX];
+    (* keep = "true" *)
     logic `Msg o_out [X_MAX][Y_MAX];
-    logic `Msg n [X_MAX][Y_MAX];
+    // logic `Msg n [X_MAX][Y_MAX];
 
     // PE interface
+    (* keep = "true" *)
     logic o_v [X_MAX][Y_MAX];
+    (* keep = "true" *)
     logic i_ack [X_MAX][Y_MAX];
+    (* keep = "true" *)
     logic [VC_W-1:0] client_b [X_MAX][Y_MAX];
 
-    logic _nc;
+    // logic _nc;
 
     // i_vc
     (* keep="soft" *)
+    (* keep = "true" *)
     logic [VC_W-1:0] i_vc [X_MAX][Y_MAX];
 
     // done signals
+    (* keep = "true" *)
     logic done_pe [X_MAX][Y_MAX];
+    (* keep = "true" *)
     logic done_switch [X_MAX][Y_MAX];
 
     genvar x, y, j;
-    generate for (y = 0; y < Y_MAX; y = y + 1) begin : yss
-      for (x = 0; x < X_MAX; x = x + 1) begin : xss
-        noc_if #(.D_W(D_W), .X_W(X_W), .Y_W(Y_W), .VC_W(VC_W))
-        conn_if (.clk(clk), .rst(rst));
-
-        noc_if #(.D_W(D_W), .X_W(X_W), .Y_W(Y_W), .VC_W(VC_W))
-        conn_if_ns (.clk(clk), .rst(rst));
-      end
-    end endgenerate
-
-    generate for (y = 0; y < Y_MAX; y = y + 1) begin : ys
-        for (x = 0; x < X_MAX; x = x + 1) begin : xs
+    generate 
+      for (y = 0; y < Y_MAX; y++) begin : ys
+        for (x = 0; x < X_MAX; x++) begin : xs
           // your switch and client code here
+          noc_if #(.D_W(D_W), .X_W(X_W), .Y_W(Y_W), .VC_W(VC_W))
+          conn_if_n (.clk(clk), .rst(rst));
           
-            for (j = 0; j < VC_W; j = j + 1) begin : conns_vc_info
-              // your EW and NS low swing instances here
-            end
+          noc_if #(.D_W(D_W), .X_W(X_W), .Y_W(Y_W), .VC_W(VC_W))
+          conn_if_w (.clk(clk), .rst(rst));
+          
+          noc_if #(.D_W(D_W), .X_W(X_W), .Y_W(Y_W), .VC_W(VC_W))
+          conn_if_s (.clk(clk), .rst(rst));
+          
+          noc_if #(.D_W(D_W), .X_W(X_W), .Y_W(Y_W), .VC_W(VC_W))
+          conn_if_e (.clk(clk), .rst(rst));
 
-            for (j = 0; j < D_W; j = j + 1) begin : conns_data
-              // your EW and NS low swing instances here
-            end
+          noc_if #(.D_W(D_W), .X_W(X_W), .Y_W(Y_W), .VC_W(VC_W))
+          conn_if_s_tx (.clk(clk), .rst(rst));
 
-            for (j = 0; j < X_W+Y_W; j = j + 1) begin : conns_addr
-              // your EW and NS low swing instances here
-            end
+          noc_if #(.D_W(D_W), .X_W(X_W), .Y_W(Y_W), .VC_W(VC_W))
+          conn_if_e_tx (.clk(clk), .rst(rst));
 
-            for (j = 0; j < `Msg_W; j = j + 1) begin : js
-              // your EW and NS low swing instances here
-            end
+          (* keep_hierarchy = "true" *)
+          torus_switch_credit #(
+            .VC_W    (VC_W  ),
+            .X_W     (X_W   ),
+            .Y_W     (Y_W   ),
+            .D_W     (D_W   ),
+            .X_MAX   (X_MAX ),
+            .Y_MAX   (Y_MAX ),
+            .X       (x     ),
+            .Y       (y     ),
+            .DEPTH   (32    ) 
+          ) i_torus_switch (
+            .clk            (clk                                ),
+            .rst            (rst                                ),
+            .i_v            (i[x][y]`valid                      ),
+            .i_x            (i[x][y]`x_addr                     ),
+            .i_y            (i[x][y]`y_addr                     ),
+            .i_data         (i[x][y]`data                       ),
+            .i_vc           (i_vc[x][y]                         ),
+            .i_b            (client_b[x][y]                     ),
+            .i_ack          (i_ack[x][y]                        ),
+            .o_v            (o_v[x][y]                          ),
+            .o_out_x        (o_out[x][y]`x_addr                 ),
+            .o_out_y        (o_out[x][y]`y_addr                 ),
+            .o_out_data     (o_out[x][y]`data                   ),
+            .to_east_rx     (ys[y].xs[x].conn_if_e              ),
+            .from_west_tx   (ys[y].xs[x].conn_if_w              ),
+            .to_south_rx    (ys[y].xs[x].conn_if_s              ),
+            .from_north_tx  (ys[y].xs[x].conn_if_n              ),
+            .done           (done_switch[x][y]                  )
+          );
+
+          client #(
+            .SIGMA     (SIGMA     ),
+            .RATE      (RATE      ),
+            .VC_W      (VC_W      ),
+            .X_W       (X_W       ),
+            .Y_W       (Y_W       ),
+            .X         (x         ),
+            .Y         (y         ),
+            .D_W       (D_W       ),
+            .N_PACKETS (N_PACKETS )
+          ) i_client (
+            .clk    (clk                ),
+            .rst    (rst                ),
+            .i_ack  (i_ack[x][y]        ),
+            .i_v    (i[x][y]`valid      ),
+            .i_vc   (i_vc[x][y]         ),
+            .i_x    (i[x][y]`x_addr     ),
+            .i_y    (i[x][y]`y_addr     ),
+            .i_data (i[x][y]`data       ),
+            .i_b    (client_b[x][y]     ),
+            .done   (done_pe[x][y]      ),
+            .o_v    (o_v[x][y]          ),
+            .o_x    (o_out[x][y]`x_addr ),
+            .o_y    (o_out[x][y]`y_addr ),
+            .o_data (o_out[x][y]`data   )
+          );
+
+          for (j = 0; j < VC_W; j++) begin : conns_vc_info
+            // your EW and NS low swing instances here
+            (* keep_hierarchy = "true" *)
+            low_swing_rx n_low_swing_rx (
+              .i (ys[`y1].xs[x].conn_if_s_tx.vc_target[j] ),
+              .o (ys[y].xs[x].conn_if_n.vc_target[j]   )
+            );
+            (* keep_hierarchy = "true" *)
+            low_swing_rx w_low_swing_rx (
+              .i (ys[y].xs[`x1].conn_if_e_tx.vc_target[j] ),
+              .o (ys[y].xs[x].conn_if_w.vc_target[j]      )
+            );
+
+            (* keep_hierarchy = "true" *)
+            low_swing_tx s_low_swing_tx (
+              .i (ys[y].xs[x].conn_if_s.vc_target[j]    ), 
+              .c (ys[y].xs[x].conn_if_s_tx.vc_target[j] )  
+            );
+            (* keep_hierarchy = "true" *)
+            low_swing_tx e_low_swing_tx (
+              .i (ys[y].xs[x].conn_if_e.vc_target[j]    ), 
+              .c (ys[y].xs[x].conn_if_e_tx.vc_target[j] )  
+            );
+          end
+
+          for (j = 0; j < D_W; j++) begin : conns_data
+            // your EW and NS low swing instances here
+            (* keep_hierarchy = "true" *)
+            low_swing_rx n_low_swing_rx (
+              .i (ys[`y1].xs[x].conn_if_s_tx.packet.payload.data[j] ),
+              .o (ys[y].xs[x].conn_if_n.packet.payload.data[j]      )
+            );
+            (* keep_hierarchy = "true" *)
+            low_swing_rx w_low_swing_rx (
+              .i (ys[y].xs[`x1].conn_if_e_tx.packet.payload.data[j] ),
+              .o (ys[y].xs[x].conn_if_w.packet.payload.data[j]      )
+            );
+
+            (* keep_hierarchy = "true" *)
+            low_swing_tx s_low_swing_tx (
+              .i (ys[y].xs[x].conn_if_s.packet.payload.data[j]    ), 
+              .c (ys[y].xs[x].conn_if_s_tx.packet.payload.data[j] )  
+            );
+            (* keep_hierarchy = "true" *)
+            low_swing_tx e_low_swing_tx (
+              .i (ys[y].xs[x].conn_if_e.packet.payload.data[j]    ), 
+              .c (ys[y].xs[x].conn_if_e_tx.packet.payload.data[j] )  
+            );
+          end
+
+          for (j = 0; j < X_W+Y_W; j++) begin : conns_addr
+            // your EW and NS low swing instances here
+            (* keep_hierarchy = "true" *)
+            low_swing_rx n_low_swing_rx (
+              .i (ys[`y1].xs[x].conn_if_s_tx.packet.routeinfo.addr[j] ),
+              .o (ys[y].xs[x].conn_if_n.packet.routeinfo.addr[j]      )
+            );
+            (* keep_hierarchy = "true" *)
+            low_swing_rx w_low_swing_rx (
+              .i (ys[y].xs[`x1].conn_if_e_tx.packet.routeinfo.addr[j] ),
+              .o (ys[y].xs[x].conn_if_w.packet.routeinfo.addr[j]      )
+            );
+            (* keep_hierarchy = "true" *)
+            low_swing_tx s_low_swing_tx (
+              .i (ys[y].xs[x].conn_if_s.packet.routeinfo.addr[j]    ), 
+              .c (ys[y].xs[x].conn_if_s_tx.packet.routeinfo.addr[j] )  
+            );
+            (* keep_hierarchy = "true" *)
+            low_swing_tx e_low_swing_tx (
+              .i (ys[y].xs[x].conn_if_e.packet.routeinfo.addr[j]    ), 
+              .c (ys[y].xs[x].conn_if_e_tx.packet.routeinfo.addr[j] )  
+            );
+          end
         end
-    end endgenerate
+      end 
+    endgenerate
 
   assign out_v = o_v[0][0];
-  assign out = s[0][0][D_W-1:0];
+  assign out = o_out[0][0][D_W-1:0];
 
   logic done_all_pe;
   logic done_all_switch;
@@ -106,3 +240,8 @@ module torus_credit #(
 
 endmodule
 
+`undef Msg
+`undef x_addr
+`undef y_addr
+`undef data
+`undef valid

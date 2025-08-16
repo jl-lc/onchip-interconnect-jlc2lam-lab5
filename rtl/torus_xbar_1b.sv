@@ -15,5 +15,7 @@ module torus_xbar_1b
 );
 
 // Your Lab1 code here
+assign eo = w2e ? wi : pi;
+assign so = n2s ? ni : w2s ? wi : pi;
 
 endmodule
