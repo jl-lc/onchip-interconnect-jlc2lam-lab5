@@ -1,0 +1,177 @@
+Loading db file '/home/jlc2lam/ece493t34-s25_onchip-interconnect/labs/jlc2lam-lab5/customcell/low_swing_rx_bc.db'
+Loading db file '/home/jlc2lam/ece493t34-s25_onchip-interconnect/labs/jlc2lam-lab5/customcell/low_swing_tx_bc.db'
+Loading db file '/CMC/kits/tsmc_65nm_libs/tcbn65gplus_200a/TSMCHOME/digital/Front_End/timing_power_noise/NLDM/tcbn65gplus_140b/tcbn65gplusbc.db'
+Loading db file '/home/jlc2lam/ece493t34-s25_onchip-interconnect/labs/jlc2lam-lab5/customcell/torus_xbar_1b_bc.db'
+Information: Propagating switching activity (low effort zero delay simulation). (PWR-6)
+Warning: Design has unannotated primary inputs. (PWR-414)
+Warning: Design has unannotated sequential cell outputs. (PWR-415)
+ 
+****************************************
+Report : power
+        -hier
+        -analysis_effort low
+Design : torus_bp
+Version: V-2023.12-SP2
+Date   : Fri Aug 15 04:59:38 2025
+****************************************
+
+
+Library(s) Used:
+
+    tcbn65gplusbc (File: /CMC/kits/tsmc_65nm_libs/tcbn65gplus_200a/TSMCHOME/digital/Front_End/timing_power_noise/NLDM/tcbn65gplus_140b/tcbn65gplusbc.db)
+    low_swing_rx_bc (File: /home/jlc2lam/ece493t34-s25_onchip-interconnect/labs/jlc2lam-lab5/customcell/low_swing_rx_bc.db)
+    torus_xbar_1b_bc (File: /home/jlc2lam/ece493t34-s25_onchip-interconnect/labs/jlc2lam-lab5/customcell/torus_xbar_1b_bc.db)
+    low_swing_tx_bc (File: /home/jlc2lam/ece493t34-s25_onchip-interconnect/labs/jlc2lam-lab5/customcell/low_swing_tx_bc.db)
+
+
+Operating Conditions: BCCOM   Library: tcbn65gplusbc
+Wire Load Model Mode: segmented
+
+Design        Wire Load Model            Library
+------------------------------------------------
+torus_bp               ZeroWireload      tcbn65gplusbc
+torus_switch_bp_X_W2_Y_W2_D_W32_VC_W3_X0_Y0_IN_PIPELINE_STAGES0 ZeroWireload tcbn65gplusbc
+client_SIGMA3_RATE20_VC_W3_X_W2_Y_W2_X0_Y0_D_W32_N_PACKETS128 ZeroWireload tcbn65gplusbc
+torus_switch_bp_X_W2_Y_W2_D_W32_VC_W3_X1_Y0_IN_PIPELINE_STAGES0 ZeroWireload tcbn65gplusbc
+client_SIGMA3_RATE20_VC_W3_X_W2_Y_W2_X1_Y0_D_W32_N_PACKETS128 ZeroWireload tcbn65gplusbc
+torus_switch_bp_X_W2_Y_W2_D_W32_VC_W3_X2_Y0_IN_PIPELINE_STAGES0 ZeroWireload tcbn65gplusbc
+client_SIGMA3_RATE20_VC_W3_X_W2_Y_W2_X2_Y0_D_W32_N_PACKETS128 ZeroWireload tcbn65gplusbc
+torus_switch_bp_X_W2_Y_W2_D_W32_VC_W3_X3_Y0_IN_PIPELINE_STAGES0 ZeroWireload tcbn65gplusbc
+client_SIGMA3_RATE20_VC_W3_X_W2_Y_W2_X3_Y0_D_W32_N_PACKETS128 ZeroWireload tcbn65gplusbc
+torus_switch_bp_X_W2_Y_W2_D_W32_VC_W3_X0_Y1_IN_PIPELINE_STAGES0 ZeroWireload tcbn65gplusbc
+client_SIGMA3_RATE20_VC_W3_X_W2_Y_W2_X0_Y1_D_W32_N_PACKETS128 ZeroWireload tcbn65gplusbc
+torus_switch_bp_X_W2_Y_W2_D_W32_VC_W3_X1_Y1_IN_PIPELINE_STAGES0 ZeroWireload tcbn65gplusbc
+client_SIGMA3_RATE20_VC_W3_X_W2_Y_W2_X1_Y1_D_W32_N_PACKETS128 ZeroWireload tcbn65gplusbc
+torus_switch_bp_X_W2_Y_W2_D_W32_VC_W3_X2_Y1_IN_PIPELINE_STAGES0 ZeroWireload tcbn65gplusbc
+client_SIGMA3_RATE20_VC_W3_X_W2_Y_W2_X2_Y1_D_W32_N_PACKETS128 ZeroWireload tcbn65gplusbc
+torus_switch_bp_X_W2_Y_W2_D_W32_VC_W3_X3_Y1_IN_PIPELINE_STAGES0 ZeroWireload tcbn65gplusbc
+client_SIGMA3_RATE20_VC_W3_X_W2_Y_W2_X3_Y1_D_W32_N_PACKETS128 ZeroWireload tcbn65gplusbc
+torus_switch_bp_X_W2_Y_W2_D_W32_VC_W3_X0_Y2_IN_PIPELINE_STAGES0 ZeroWireload tcbn65gplusbc
+client_SIGMA3_RATE20_VC_W3_X_W2_Y_W2_X0_Y2_D_W32_N_PACKETS128 ZeroWireload tcbn65gplusbc
+torus_switch_bp_X_W2_Y_W2_D_W32_VC_W3_X1_Y2_IN_PIPELINE_STAGES0 ZeroWireload tcbn65gplusbc
+client_SIGMA3_RATE20_VC_W3_X_W2_Y_W2_X1_Y2_D_W32_N_PACKETS128 ZeroWireload tcbn65gplusbc
+torus_switch_bp_X_W2_Y_W2_D_W32_VC_W3_X2_Y2_IN_PIPELINE_STAGES0 ZeroWireload tcbn65gplusbc
+client_SIGMA3_RATE20_VC_W3_X_W2_Y_W2_X2_Y2_D_W32_N_PACKETS128 ZeroWireload tcbn65gplusbc
+torus_switch_bp_X_W2_Y_W2_D_W32_VC_W3_X3_Y2_IN_PIPELINE_STAGES0 ZeroWireload tcbn65gplusbc
+client_SIGMA3_RATE20_VC_W3_X_W2_Y_W2_X3_Y2_D_W32_N_PACKETS128 ZeroWireload tcbn65gplusbc
+torus_switch_bp_X_W2_Y_W2_D_W32_VC_W3_X0_Y3_IN_PIPELINE_STAGES0 ZeroWireload tcbn65gplusbc
+client_SIGMA3_RATE20_VC_W3_X_W2_Y_W2_X0_Y3_D_W32_N_PACKETS128 ZeroWireload tcbn65gplusbc
+torus_switch_bp_X_W2_Y_W2_D_W32_VC_W3_X1_Y3_IN_PIPELINE_STAGES0 ZeroWireload tcbn65gplusbc
+client_SIGMA3_RATE20_VC_W3_X_W2_Y_W2_X1_Y3_D_W32_N_PACKETS128 ZeroWireload tcbn65gplusbc
+torus_switch_bp_X_W2_Y_W2_D_W32_VC_W3_X2_Y3_IN_PIPELINE_STAGES0 ZeroWireload tcbn65gplusbc
+client_SIGMA3_RATE20_VC_W3_X_W2_Y_W2_X2_Y3_D_W32_N_PACKETS128 ZeroWireload tcbn65gplusbc
+torus_switch_bp_X_W2_Y_W2_D_W32_VC_W3_X3_Y3_IN_PIPELINE_STAGES0 ZeroWireload tcbn65gplusbc
+client_SIGMA3_RATE20_VC_W3_X_W2_Y_W2_X3_Y3_D_W32_N_PACKETS128 ZeroWireload tcbn65gplusbc
+dor_bp_X_W2_Y_W2_X0_Y0 ZeroWireload      tcbn65gplusbc
+token_bucket_SIGMA3_RATE20_0 ZeroWireload tcbn65gplusbc
+dor_bp_X_W2_Y_W2_X1_Y0 ZeroWireload      tcbn65gplusbc
+dor_bp_X_W2_Y_W2_X2_Y0 ZeroWireload      tcbn65gplusbc
+dor_bp_X_W2_Y_W2_X3_Y0 ZeroWireload      tcbn65gplusbc
+dor_bp_X_W2_Y_W2_X0_Y1 ZeroWireload      tcbn65gplusbc
+dor_bp_X_W2_Y_W2_X1_Y1 ZeroWireload      tcbn65gplusbc
+dor_bp_X_W2_Y_W2_X2_Y1 ZeroWireload      tcbn65gplusbc
+dor_bp_X_W2_Y_W2_X3_Y1 ZeroWireload      tcbn65gplusbc
+dor_bp_X_W2_Y_W2_X0_Y2 ZeroWireload      tcbn65gplusbc
+dor_bp_X_W2_Y_W2_X1_Y2 ZeroWireload      tcbn65gplusbc
+dor_bp_X_W2_Y_W2_X2_Y2 ZeroWireload      tcbn65gplusbc
+dor_bp_X_W2_Y_W2_X3_Y2 ZeroWireload      tcbn65gplusbc
+dor_bp_X_W2_Y_W2_X0_Y3 ZeroWireload      tcbn65gplusbc
+dor_bp_X_W2_Y_W2_X1_Y3 ZeroWireload      tcbn65gplusbc
+dor_bp_X_W2_Y_W2_X2_Y3 ZeroWireload      tcbn65gplusbc
+dor_bp_X_W2_Y_W2_X3_Y3 ZeroWireload      tcbn65gplusbc
+token_bucket_SIGMA3_RATE20_1 ZeroWireload tcbn65gplusbc
+token_bucket_SIGMA3_RATE20_2 ZeroWireload tcbn65gplusbc
+token_bucket_SIGMA3_RATE20_3 ZeroWireload tcbn65gplusbc
+token_bucket_SIGMA3_RATE20_4 ZeroWireload tcbn65gplusbc
+token_bucket_SIGMA3_RATE20_5 ZeroWireload tcbn65gplusbc
+token_bucket_SIGMA3_RATE20_6 ZeroWireload tcbn65gplusbc
+token_bucket_SIGMA3_RATE20_7 ZeroWireload tcbn65gplusbc
+token_bucket_SIGMA3_RATE20_8 ZeroWireload tcbn65gplusbc
+token_bucket_SIGMA3_RATE20_9 ZeroWireload tcbn65gplusbc
+token_bucket_SIGMA3_RATE20_10 ZeroWireload tcbn65gplusbc
+token_bucket_SIGMA3_RATE20_11 ZeroWireload tcbn65gplusbc
+token_bucket_SIGMA3_RATE20_12 ZeroWireload tcbn65gplusbc
+token_bucket_SIGMA3_RATE20_13 ZeroWireload tcbn65gplusbc
+token_bucket_SIGMA3_RATE20_14 ZeroWireload tcbn65gplusbc
+token_bucket_SIGMA3_RATE20_15 ZeroWireload tcbn65gplusbc
+
+
+Global Operating Voltage = 1.1  
+Power-specific unit information :
+    Voltage Units = 1V
+    Capacitance Units = 1.000000pf
+    Time Units = 1ns
+    Dynamic Power Units = 1mW    (derived from V,C,T units)
+    Leakage Power Units = 1nW
+
+
+--------------------------------------------------------------------------------
+                                       Switch   Int      Leak     Total
+Hierarchy                              Power    Power    Power    Power    %
+--------------------------------------------------------------------------------
+torus_bp                                  0.340   16.509 5.43e+05   17.392 100.0
+  ys[3].xs[3].i_client (client_SIGMA3_RATE20_VC_W3_X_W2_Y_W2_X3_Y3_D_W32_N_PACKETS128) 1.55e-02    0.409 1.15e+04    0.436   2.5
+    regulator (token_bucket_SIGMA3_RATE20_1) 5.50e-03 7.78e-02 2.55e+03 8.59e-02   0.5
+  ys[3].xs[3].i_torus_switch (torus_switch_bp_X_W2_Y_W2_D_W32_VC_W3_X3_Y3_IN_PIPELINE_STAGES0) 5.85e-03    0.625 1.69e+04    0.647   3.7
+    u_dor_bp (dor_bp_X_W2_Y_W2_X3_Y3)  8.55e-04 6.91e-04  787.137 2.33e-03   0.0
+  ys[3].xs[2].i_client (client_SIGMA3_RATE20_VC_W3_X_W2_Y_W2_X2_Y3_D_W32_N_PACKETS128) 1.58e-02    0.408 1.15e+04    0.436   2.5
+    regulator (token_bucket_SIGMA3_RATE20_2) 5.85e-03 7.70e-02 2.54e+03 8.54e-02   0.5
+  ys[3].xs[2].i_torus_switch (torus_switch_bp_X_W2_Y_W2_D_W32_VC_W3_X2_Y3_IN_PIPELINE_STAGES0) 5.83e-03    0.625 1.70e+04    0.647   3.7
+    u_dor_bp (dor_bp_X_W2_Y_W2_X2_Y3)  8.34e-04 9.54e-04  871.910 2.66e-03   0.0
+  ys[3].xs[1].i_client (client_SIGMA3_RATE20_VC_W3_X_W2_Y_W2_X1_Y3_D_W32_N_PACKETS128) 1.65e-02    0.408 1.18e+04    0.436   2.5
+    regulator (token_bucket_SIGMA3_RATE20_3) 5.52e-03 7.56e-02 2.51e+03 8.36e-02   0.5
+  ys[3].xs[1].i_torus_switch (torus_switch_bp_X_W2_Y_W2_D_W32_VC_W3_X1_Y3_IN_PIPELINE_STAGES0) 6.18e-03    0.624 1.70e+04    0.647   3.7
+    u_dor_bp (dor_bp_X_W2_Y_W2_X1_Y3)  1.19e-03 1.28e-03  918.100 3.39e-03   0.0
+  ys[3].xs[0].i_client (client_SIGMA3_RATE20_VC_W3_X_W2_Y_W2_X0_Y3_D_W32_N_PACKETS128) 1.31e-02    0.405 1.18e+04    0.430   2.5
+    regulator (token_bucket_SIGMA3_RATE20_4) 5.01e-03 7.38e-02 2.51e+03 8.13e-02   0.5
+  ys[3].xs[0].i_torus_switch (torus_switch_bp_X_W2_Y_W2_D_W32_VC_W3_X0_Y3_IN_PIPELINE_STAGES0) 5.96e-03    0.620 1.71e+04    0.643   3.7
+    u_dor_bp (dor_bp_X_W2_Y_W2_X0_Y3)  9.72e-04 1.01e-03  998.670 2.98e-03   0.0
+  ys[2].xs[3].i_client (client_SIGMA3_RATE20_VC_W3_X_W2_Y_W2_X3_Y2_D_W32_N_PACKETS128) 1.58e-02    0.408 1.15e+04    0.436   2.5
+    regulator (token_bucket_SIGMA3_RATE20_5) 5.85e-03 7.70e-02 2.54e+03 8.54e-02   0.5
+  ys[2].xs[3].i_torus_switch (torus_switch_bp_X_W2_Y_W2_D_W32_VC_W3_X3_Y2_IN_PIPELINE_STAGES0) 5.85e-03    0.625 1.70e+04    0.648   3.7
+    u_dor_bp (dor_bp_X_W2_Y_W2_X3_Y2)  8.55e-04 1.01e-03  874.211 2.74e-03   0.0
+  ys[2].xs[2].i_client (client_SIGMA3_RATE20_VC_W3_X_W2_Y_W2_X2_Y2_D_W32_N_PACKETS128) 1.58e-02    0.409 1.15e+04    0.436   2.5
+    regulator (token_bucket_SIGMA3_RATE20_6) 5.88e-03 7.72e-02 2.51e+03 8.56e-02   0.5
+  ys[2].xs[2].i_torus_switch (torus_switch_bp_X_W2_Y_W2_D_W32_VC_W3_X2_Y2_IN_PIPELINE_STAGES0) 5.85e-03    0.625 1.71e+04    0.648   3.7
+    u_dor_bp (dor_bp_X_W2_Y_W2_X2_Y2)  8.55e-04 1.29e-03  965.269 3.11e-03   0.0
+  ys[2].xs[1].i_client (client_SIGMA3_RATE20_VC_W3_X_W2_Y_W2_X1_Y2_D_W32_N_PACKETS128) 1.65e-02    0.408 1.17e+04    0.437   2.5
+    regulator (token_bucket_SIGMA3_RATE20_7) 5.51e-03 7.58e-02 2.49e+03 8.38e-02   0.5
+  ys[2].xs[1].i_torus_switch (torus_switch_bp_X_W2_Y_W2_D_W32_VC_W3_X1_Y2_IN_PIPELINE_STAGES0) 6.18e-03    0.624 1.71e+04    0.647   3.7
+    u_dor_bp (dor_bp_X_W2_Y_W2_X1_Y2)  1.19e-03 1.56e-03  998.361 3.75e-03   0.0
+  ys[2].xs[0].i_client (client_SIGMA3_RATE20_VC_W3_X_W2_Y_W2_X0_Y2_D_W32_N_PACKETS128) 1.31e-02    0.405 1.18e+04    0.430   2.5
+    regulator (token_bucket_SIGMA3_RATE20_8) 4.99e-03 7.40e-02 2.49e+03 8.15e-02   0.5
+  ys[2].xs[0].i_torus_switch (torus_switch_bp_X_W2_Y_W2_D_W32_VC_W3_X0_Y2_IN_PIPELINE_STAGES0) 5.96e-03    0.620 1.72e+04    0.643   3.7
+    u_dor_bp (dor_bp_X_W2_Y_W2_X0_Y2)  9.72e-04 1.29e-03 1.09e+03 3.35e-03   0.0
+  ys[1].xs[3].i_client (client_SIGMA3_RATE20_VC_W3_X_W2_Y_W2_X3_Y1_D_W32_N_PACKETS128) 1.58e-02    0.409 1.15e+04    0.436   2.5
+    regulator (token_bucket_SIGMA3_RATE20_9) 5.84e-03 7.72e-02 2.51e+03 8.56e-02   0.5
+  ys[1].xs[3].i_torus_switch (torus_switch_bp_X_W2_Y_W2_D_W32_VC_W3_X3_Y1_IN_PIPELINE_STAGES0) 5.97e-03    0.625 1.70e+04    0.648   3.7
+    u_dor_bp (dor_bp_X_W2_Y_W2_X3_Y1)  9.72e-04 1.03e-03  879.064 2.88e-03   0.0
+  ys[1].xs[2].i_client (client_SIGMA3_RATE20_VC_W3_X_W2_Y_W2_X2_Y1_D_W32_N_PACKETS128) 1.58e-02    0.409 1.15e+04    0.436   2.5
+    regulator (token_bucket_SIGMA3_RATE20_10) 5.84e-03 7.72e-02 2.51e+03 8.56e-02   0.5
+  ys[1].xs[2].i_torus_switch (torus_switch_bp_X_W2_Y_W2_D_W32_VC_W3_X2_Y1_IN_PIPELINE_STAGES0) 5.97e-03    0.625 1.71e+04    0.648   3.7
+    u_dor_bp (dor_bp_X_W2_Y_W2_X2_Y1)  9.72e-04 1.32e-03  970.121 3.26e-03   0.0
+  ys[1].xs[1].i_client (client_SIGMA3_RATE20_VC_W3_X_W2_Y_W2_X1_Y1_D_W32_N_PACKETS128) 1.65e-02    0.408 1.17e+04    0.437   2.5
+    regulator (token_bucket_SIGMA3_RATE20_11) 5.51e-03 7.58e-02 2.49e+03 8.38e-02   0.5
+  ys[1].xs[1].i_torus_switch (torus_switch_bp_X_W2_Y_W2_D_W32_VC_W3_X1_Y1_IN_PIPELINE_STAGES0) 6.28e-03    0.624 1.71e+04    0.648   3.7
+    u_dor_bp (dor_bp_X_W2_Y_W2_X1_Y1)  1.30e-03 1.58e-03 1.02e+03 3.89e-03   0.0
+  ys[1].xs[0].i_client (client_SIGMA3_RATE20_VC_W3_X_W2_Y_W2_X0_Y1_D_W32_N_PACKETS128) 1.31e-02    0.405 1.18e+04    0.430   2.5
+    regulator (token_bucket_SIGMA3_RATE20_12) 4.99e-03 7.40e-02 2.49e+03 8.15e-02   0.5
+  ys[1].xs[0].i_torus_switch (torus_switch_bp_X_W2_Y_W2_D_W32_VC_W3_X0_Y1_IN_PIPELINE_STAGES0) 6.10e-03    0.621 1.71e+04    0.644   3.7
+    u_dor_bp (dor_bp_X_W2_Y_W2_X0_Y1)  1.08e-03 1.34e-03 1.10e+03 3.51e-03   0.0
+  ys[0].xs[3].i_client (client_SIGMA3_RATE20_VC_W3_X_W2_Y_W2_X3_Y0_D_W32_N_PACKETS128) 1.58e-02    0.409 1.15e+04    0.436   2.5
+    regulator (token_bucket_SIGMA3_RATE20_13) 5.84e-03 7.72e-02 2.51e+03 8.56e-02   0.5
+  ys[0].xs[3].i_torus_switch (torus_switch_bp_X_W2_Y_W2_D_W32_VC_W3_X3_Y0_IN_PIPELINE_STAGES0) 5.97e-03    0.625 1.70e+04    0.648   3.7
+    u_dor_bp (dor_bp_X_W2_Y_W2_X3_Y0)  9.72e-04 1.24e-03  944.411 3.16e-03   0.0
+  ys[0].xs[2].i_client (client_SIGMA3_RATE20_VC_W3_X_W2_Y_W2_X2_Y0_D_W32_N_PACKETS128) 1.58e-02    0.409 1.15e+04    0.436   2.5
+    regulator (token_bucket_SIGMA3_RATE20_14) 5.84e-03 7.72e-02 2.51e+03 8.56e-02   0.5
+  ys[0].xs[2].i_torus_switch (torus_switch_bp_X_W2_Y_W2_D_W32_VC_W3_X2_Y0_IN_PIPELINE_STAGES0) 5.97e-03    0.625 1.71e+04    0.648   3.7
+    u_dor_bp (dor_bp_X_W2_Y_W2_X2_Y0)  9.72e-04 1.53e-03 1.05e+03 3.54e-03   0.0
+  ys[0].xs[1].i_client (client_SIGMA3_RATE20_VC_W3_X_W2_Y_W2_X1_Y0_D_W32_N_PACKETS128) 1.65e-02    0.408 1.17e+04    0.437   2.5
+    regulator (token_bucket_SIGMA3_RATE20_15) 5.51e-03 7.58e-02 2.49e+03 8.38e-02   0.5
+  ys[0].xs[1].i_torus_switch (torus_switch_bp_X_W2_Y_W2_D_W32_VC_W3_X1_Y0_IN_PIPELINE_STAGES0) 6.28e-03    0.624 1.71e+04    0.648   3.7
+    u_dor_bp (dor_bp_X_W2_Y_W2_X1_Y0)  1.30e-03 1.76e-03 1.08e+03 4.14e-03   0.0
+  ys[0].xs[0].i_client (client_SIGMA3_RATE20_VC_W3_X_W2_Y_W2_X0_Y0_D_W32_N_PACKETS128) 1.27e-02    0.406 1.18e+04    0.430   2.5
+    regulator (token_bucket_SIGMA3_RATE20_0) 4.65e-03 7.47e-02 2.53e+03 8.18e-02   0.5
+  ys[0].xs[0].i_torus_switch (torus_switch_bp_X_W2_Y_W2_D_W32_VC_W3_X0_Y0_IN_PIPELINE_STAGES0) 6.02e-03    0.621 1.71e+04    0.644   3.7
+    u_dor_bp (dor_bp_X_W2_Y_W2_X0_Y0)  1.03e-03 1.39e-03 1.11e+03 3.53e-03   0.0
+1

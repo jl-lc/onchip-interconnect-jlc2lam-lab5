@@ -12,7 +12,7 @@ declare -A power
 for i in torus torus_bp torus_credit
 do
 
-  #make asic-customcell-run TEST=$i D_W=$datawidth
+  make asic-customcell-run TEST=$i D_W=$datawidth
 
   # Check ASIC area results
   gold_area=`cat customcell/asic-post-par-area.$i.$datawidth.golden.rpt | grep "$i" | tr -s ' ' | cut -d" " -f3 | head -n1`

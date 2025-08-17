@@ -1,0 +1,199 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+-------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version     : Vivado v.2024.2 (lin64) Build 5239630 Fri Nov 08 22:34:34 MST 2024
+| Date             : Fri Aug 15 05:59:10 2025
+| Host             : haulcraft running 64-bit AlmaLinux release 8.10 (Cerulean Leopard)
+| Command          : report_power -file fpga-post-par-power.torus_bp.32.3.2.2.txt
+| Design           : torus_bp
+| Device           : xc7z020clg400-1
+| Design State     : routed
+| Grade            : commercial
+| Process          : typical
+| Characterization : Production
+-------------------------------------------------------------------------------------------------------------------------------------------------
+
+Power Report
+
+Table of Contents
+-----------------
+1. Summary
+1.1 On-Chip Components
+1.2 Power Supply Summary
+1.3 Confidence Level
+2. Settings
+2.1 Environment
+2.2 Clock Constraints
+3. Detailed Reports
+3.1 By Hierarchy
+
+1. Summary
+----------
+
++--------------------------+-------------------------------------+
+| Total On-Chip Power (W)  | 38.009 (Junction temp exceeded!)    |
+| Design Power Budget (W)  | Unspecified*                        |
+| Power Budget Margin (W)  | NA                                  |
+| Dynamic (W)              | 36.972                              |
+| Device Static (W)        | 1.038                               |
+| Effective TJA (C/W)      | 11.5                                |
+| Max Ambient (C)          | 0.0                                 |
+| Junction Temperature (C) | 125.0                               |
+| Confidence Level         | High                                |
+| Setting File             | ---                                 |
+| Simulation Activity File | torus_bp_D_W32_VC_W3_X_W2_Y_W2.saif |
+| Design Nets Matched      | 47%   (1826/3885)                   |
++--------------------------+-------------------------------------+
+* Specify Design Power Budget using, set_operating_conditions -design_power_budget <value in Watts>
+
+
+1.1 On-Chip Components
+----------------------
+
++----------------+-----------+----------+-----------+-----------------+
+| On-Chip        | Power (W) | Used     | Available | Utilization (%) |
++----------------+-----------+----------+-----------+-----------------+
+| Clocks         |     0.016 |        3 |       --- |             --- |
+| Slice Logic    |     9.279 |     3884 |       --- |             --- |
+|   LUT as Logic |     9.002 |     1649 |     53200 |            3.10 |
+|   Register     |     0.277 |     1845 |    106400 |            1.73 |
+|   Others       |     0.000 |       33 |       --- |             --- |
+| Signals        |    27.677 |     3187 |       --- |             --- |
+| Static Power   |     1.038 |          |           |                 |
+| Total          |    38.009 |          |           |                 |
++----------------+-----------+----------+-----------+-----------------+
+
+
+1.2 Power Supply Summary
+------------------------
+
++-----------+-------------+-----------+-------------+------------+-------------+-------------+------------+
+| Source    | Voltage (V) | Total (A) | Dynamic (A) | Static (A) | Powerup (A) | Budget (A)  | Margin (A) |
++-----------+-------------+-----------+-------------+------------+-------------+-------------+------------+
+| Vccint    |       1.000 |    37.270 |      36.972 |      0.299 |       NA    | Unspecified | NA         |
+| Vccaux    |       1.800 |     0.100 |       0.000 |      0.100 |       NA    | Unspecified | NA         |
+| Vcco33    |       3.300 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| Vcco25    |       2.500 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| Vcco18    |       1.800 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| Vcco15    |       1.500 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| Vcco135   |       1.350 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| Vcco12    |       1.200 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| Vccaux_io |       1.800 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| Vccbram   |       1.000 |     0.026 |       0.000 |      0.026 |       NA    | Unspecified | NA         |
+| MGTAVcc   |       1.000 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| MGTAVtt   |       1.200 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| MGTVccaux |       1.800 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| Vccpint   |       1.000 |     0.473 |       0.000 |      0.473 |       NA    | Unspecified | NA         |
+| Vccpaux   |       1.800 |     0.010 |       0.000 |      0.010 |       NA    | Unspecified | NA         |
+| Vccpll    |       1.800 |     0.003 |       0.000 |      0.003 |       NA    | Unspecified | NA         |
+| Vcco_ddr  |       1.500 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| Vcco_mio0 |       1.800 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| Vcco_mio1 |       1.800 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
+| Vccadc    |       1.800 |     0.020 |       0.000 |      0.020 |       NA    | Unspecified | NA         |
++-----------+-------------+-----------+-------------+------------+-------------+-------------+------------+
+
+
+1.3 Confidence Level
+--------------------
+
++-----------------------------+------------+------------------------------------------------+--------+
+| User Input Data             | Confidence | Details                                        | Action |
++-----------------------------+------------+------------------------------------------------+--------+
+| Design implementation state | High       | Design is routed                               |        |
+| Clock nodes activity        | High       | User specified more than 95% of clocks         |        |
+| I/O nodes activity          | High       | User specified more than 95% of inputs         |        |
+| Internal nodes activity     | High       | User specified more than 25% of internal nodes |        |
+| Device models               | High       | Device models are Production                   |        |
+|                             |            |                                                |        |
+| Overall confidence level    | High       |                                                |        |
++-----------------------------+------------+------------------------------------------------+--------+
+
+
+2. Settings
+-----------
+
+2.1 Environment
+---------------
+
++-----------------------+------------------------+
+| Ambient Temp (C)      | 25.0                   |
+| ThetaJA (C/W)         | 11.5                   |
+| Airflow (LFM)         | 250                    |
+| Heat Sink             | none                   |
+| ThetaSA (C/W)         | 0.0                    |
+| Board Selection       | medium (10"x10")       |
+| # of Board Layers     | 8to11 (8 to 11 Layers) |
+| Board Temperature (C) | 25.0                   |
++-----------------------+------------------------+
+
+
+2.2 Clock Constraints
+---------------------
+
++-------+--------+-----------------+
+| Clock | Domain | Constraint (ns) |
++-------+--------+-----------------+
+| clk   | clk    |             9.0 |
++-------+--------+-----------------+
+
+
+3. Detailed Reports
+-------------------
+
+3.1 By Hierarchy
+----------------
+
++------------------------------+-----------+
+| Name                         | Power (W) |
++------------------------------+-----------+
+| torus_bp                     |    36.972 |
+|   ys[0].xs[0].i_client       |     0.432 |
+|     regulator                |     0.029 |
+|   ys[0].xs[0].i_torus_switch |     2.309 |
+|   ys[0].xs[1].i_client       |     0.398 |
+|     regulator                |     0.032 |
+|   ys[0].xs[1].i_torus_switch |     2.124 |
+|   ys[0].xs[2].i_client       |     0.455 |
+|     regulator                |     0.035 |
+|   ys[0].xs[2].i_torus_switch |     2.280 |
+|   ys[0].xs[3].i_client       |     0.417 |
+|     regulator                |     0.020 |
+|   ys[0].xs[3].i_torus_switch |     2.041 |
+|   ys[1].xs[0].i_client       |     0.397 |
+|     regulator                |     0.021 |
+|   ys[1].xs[0].i_torus_switch |     1.732 |
+|   ys[1].xs[1].i_client       |     0.372 |
+|     regulator                |     0.020 |
+|   ys[1].xs[1].i_torus_switch |     1.589 |
+|   ys[1].xs[2].i_client       |     0.371 |
+|     regulator                |     0.020 |
+|   ys[1].xs[2].i_torus_switch |     1.766 |
+|   ys[1].xs[3].i_client       |     0.397 |
+|     regulator                |     0.024 |
+|   ys[1].xs[3].i_torus_switch |     1.576 |
+|   ys[2].xs[0].i_client       |     0.408 |
+|     regulator                |     0.019 |
+|   ys[2].xs[0].i_torus_switch |     2.238 |
+|   ys[2].xs[1].i_client       |     0.434 |
+|     regulator                |     0.023 |
+|   ys[2].xs[1].i_torus_switch |     2.133 |
+|   ys[2].xs[2].i_client       |     0.405 |
+|     regulator                |     0.036 |
+|   ys[2].xs[2].i_torus_switch |     2.211 |
+|   ys[2].xs[3].i_client       |     0.402 |
+|     regulator                |     0.034 |
+|   ys[2].xs[3].i_torus_switch |     2.067 |
+|   ys[3].xs[0].i_client       |     0.387 |
+|     regulator                |     0.021 |
+|   ys[3].xs[0].i_torus_switch |     1.664 |
+|   ys[3].xs[1].i_client       |     0.387 |
+|     regulator                |     0.025 |
+|   ys[3].xs[1].i_torus_switch |     1.551 |
+|   ys[3].xs[2].i_client       |     0.392 |
+|     regulator                |     0.024 |
+|   ys[3].xs[2].i_torus_switch |     1.708 |
+|   ys[3].xs[3].i_client       |     0.364 |
+|     regulator                |     0.020 |
+|   ys[3].xs[3].i_torus_switch |     1.564 |
++------------------------------+-----------+
+
+

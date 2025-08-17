@@ -1,0 +1,110 @@
+ 
+****************************************
+Report : area
+Design : torus
+Version: V-2023.12-SP2
+Date   : Fri Aug 15 04:47:24 2025
+****************************************
+
+Library(s) Used:
+
+    tcbn65gplusbc (File: /CMC/kits/tsmc_65nm_libs/tcbn65gplus_200a/TSMCHOME/digital/Front_End/timing_power_noise/NLDM/tcbn65gplus_140b/tcbn65gplusbc.db)
+    low_swing_rx_bc (File: /home/jlc2lam/ece493t34-s25_onchip-interconnect/labs/jlc2lam-lab5/customcell/low_swing_rx_bc.db)
+    torus_xbar_1b_bc (File: /home/jlc2lam/ece493t34-s25_onchip-interconnect/labs/jlc2lam-lab5/customcell/torus_xbar_1b_bc.db)
+    low_swing_tx_bc (File: /home/jlc2lam/ece493t34-s25_onchip-interconnect/labs/jlc2lam-lab5/customcell/low_swing_tx_bc.db)
+
+Number of ports:                         4836
+Number of nets:                         14429
+Number of cells:                         9193
+Number of combinational cells:           4233
+Number of sequential cells:              4320
+Number of macros/black boxes:             576
+Number of buf/inv:                       1794
+Number of references:                      35
+
+Combinational area:               6248.520193
+Buf/Inv area:                      223.920009
+Noncombinational area:           22164.480064
+Macro/Black Box area:                0.000000
+Net Interconnect area:      undefined  (Wire load has zero net area)
+
+Total cell area:                 28413.000258
+Total area:                 undefined
+
+Hierarchical area distribution
+------------------------------
+
+                                  Global cell area            Local cell area
+                                  -------------------  ----------------------------- 
+Hierarchical cell                 Absolute    Percent  Combi-     Noncombi-   Black-
+                                  Total       Total    national   national    boxes   Design
+--------------------------------  ----------  -------  ---------  ----------  ------  -------------------------------------------------------------
+torus                             28413.0003    100.0     1.0800      0.0000  0.0000  torus
+ys[0].xs[0].i_client                529.5600      1.9   153.7200    273.6000  0.0000  client_SIGMA3_RATE20_VC_W3_X_W2_Y_W2_X0_Y0_D_W32_N_PACKETS128
+ys[0].xs[0].i_client/regulator      102.2400      0.4    53.2800     48.9600  0.0000  token_bucket_SIGMA3_RATE20_0
+ys[0].xs[0].i_torus_switch         1224.3600      4.3   106.2000   1083.2400  0.0000  torus_switch_X_W2_Y_W2_D_W32_X0_Y0
+ys[0].xs[0].i_torus_switch/u_dor     34.9200      0.1    34.9200      0.0000  0.0000  dor_X_W2_Y_W2_X0_Y0
+ys[0].xs[1].i_client                532.0800      1.9   153.7200    273.6000  0.0000  client_SIGMA3_RATE20_VC_W3_X_W2_Y_W2_X1_Y0_D_W32_N_PACKETS128
+ys[0].xs[1].i_client/regulator      104.7600      0.4    56.5200     48.2400  0.0000  token_bucket_SIGMA3_RATE20_15
+ys[0].xs[1].i_torus_switch         1283.7600      4.5   174.9600   1071.7200  0.0000  torus_switch_X_W2_Y_W2_D_W32_X1_Y0
+ys[0].xs[1].i_torus_switch/u_dor     37.0800      0.1    37.0800      0.0000  0.0000  dor_X_W2_Y_W2_X1_Y0
+ys[0].xs[2].i_client                532.0800      1.9   153.7200    273.6000  0.0000  client_SIGMA3_RATE20_VC_W3_X_W2_Y_W2_X2_Y0_D_W32_N_PACKETS128
+ys[0].xs[2].i_client/regulator      104.7600      0.4    56.5200     48.2400  0.0000  token_bucket_SIGMA3_RATE20_14
+ys[0].xs[2].i_torus_switch         1283.7600      4.5   174.9600   1071.7200  0.0000  torus_switch_X_W2_Y_W2_D_W32_X2_Y0
+ys[0].xs[2].i_torus_switch/u_dor     37.0800      0.1    37.0800      0.0000  0.0000  dor_X_W2_Y_W2_X2_Y0
+ys[0].xs[3].i_client                532.0800      1.9   153.7200    273.6000  0.0000  client_SIGMA3_RATE20_VC_W3_X_W2_Y_W2_X3_Y0_D_W32_N_PACKETS128
+ys[0].xs[3].i_client/regulator      104.7600      0.4    56.5200     48.2400  0.0000  token_bucket_SIGMA3_RATE20_13
+ys[0].xs[3].i_torus_switch         1217.5200      4.3    97.5600   1084.6800  0.0000  torus_switch_X_W2_Y_W2_D_W32_X3_Y0
+ys[0].xs[3].i_torus_switch/u_dor     35.2800      0.1    35.2800      0.0000  0.0000  dor_X_W2_Y_W2_X3_Y0
+ys[1].xs[0].i_client                532.0800      1.9   153.7200    273.6000  0.0000  client_SIGMA3_RATE20_VC_W3_X_W2_Y_W2_X0_Y1_D_W32_N_PACKETS128
+ys[1].xs[0].i_client/regulator      104.7600      0.4    56.5200     48.2400  0.0000  token_bucket_SIGMA3_RATE20_12
+ys[1].xs[0].i_torus_switch         1225.4400      4.3   106.2000   1083.2400  0.0000  torus_switch_X_W2_Y_W2_D_W32_X0_Y1
+ys[1].xs[0].i_torus_switch/u_dor     36.0000      0.1    36.0000      0.0000  0.0000  dor_X_W2_Y_W2_X0_Y1
+ys[1].xs[1].i_client                532.0800      1.9   153.7200    273.6000  0.0000  client_SIGMA3_RATE20_VC_W3_X_W2_Y_W2_X1_Y1_D_W32_N_PACKETS128
+ys[1].xs[1].i_client/regulator      104.7600      0.4    56.5200     48.2400  0.0000  token_bucket_SIGMA3_RATE20_11
+ys[1].xs[1].i_torus_switch         1283.0400      4.5   174.9600   1071.7200  0.0000  torus_switch_X_W2_Y_W2_D_W32_X1_Y1
+ys[1].xs[1].i_torus_switch/u_dor     36.3600      0.1    36.3600      0.0000  0.0000  dor_X_W2_Y_W2_X1_Y1
+ys[1].xs[2].i_client                532.0800      1.9   153.7200    273.6000  0.0000  client_SIGMA3_RATE20_VC_W3_X_W2_Y_W2_X2_Y1_D_W32_N_PACKETS128
+ys[1].xs[2].i_client/regulator      104.7600      0.4    56.5200     48.2400  0.0000  token_bucket_SIGMA3_RATE20_10
+ys[1].xs[2].i_torus_switch         1277.2800      4.5   174.9600   1065.9600  0.0000  torus_switch_X_W2_Y_W2_D_W32_X2_Y1
+ys[1].xs[2].i_torus_switch/u_dor     36.3600      0.1    36.3600      0.0000  0.0000  dor_X_W2_Y_W2_X2_Y1
+ys[1].xs[3].i_client                532.0800      1.9   153.7200    273.6000  0.0000  client_SIGMA3_RATE20_VC_W3_X_W2_Y_W2_X3_Y1_D_W32_N_PACKETS128
+ys[1].xs[3].i_client/regulator      104.7600      0.4    56.5200     48.2400  0.0000  token_bucket_SIGMA3_RATE20_9
+ys[1].xs[3].i_torus_switch         1194.1200      4.2    97.5600   1061.6400  0.0000  torus_switch_X_W2_Y_W2_D_W32_X3_Y1
+ys[1].xs[3].i_torus_switch/u_dor     34.9200      0.1    34.9200      0.0000  0.0000  dor_X_W2_Y_W2_X3_Y1
+ys[2].xs[0].i_client                532.0800      1.9   153.7200    273.6000  0.0000  client_SIGMA3_RATE20_VC_W3_X_W2_Y_W2_X0_Y2_D_W32_N_PACKETS128
+ys[2].xs[0].i_client/regulator      104.7600      0.4    56.5200     48.2400  0.0000  token_bucket_SIGMA3_RATE20_8
+ys[2].xs[0].i_torus_switch         1227.6000      4.3   136.4400   1055.1600  0.0000  torus_switch_X_W2_Y_W2_D_W32_X0_Y2
+ys[2].xs[0].i_torus_switch/u_dor     36.0000      0.1    36.0000      0.0000  0.0000  dor_X_W2_Y_W2_X0_Y2
+ys[2].xs[1].i_client                532.0800      1.9   153.7200    273.6000  0.0000  client_SIGMA3_RATE20_VC_W3_X_W2_Y_W2_X1_Y2_D_W32_N_PACKETS128
+ys[2].xs[1].i_client/regulator      104.7600      0.4    56.5200     48.2400  0.0000  token_bucket_SIGMA3_RATE20_7
+ys[2].xs[1].i_torus_switch         1260.0000      4.4   174.9600   1048.6800  0.0000  torus_switch_X_W2_Y_W2_D_W32_X1_Y2
+ys[2].xs[1].i_torus_switch/u_dor     36.3600      0.1    36.3600      0.0000  0.0000  dor_X_W2_Y_W2_X1_Y2
+ys[2].xs[2].i_client                532.0800      1.9   153.7200    273.6000  0.0000  client_SIGMA3_RATE20_VC_W3_X_W2_Y_W2_X2_Y2_D_W32_N_PACKETS128
+ys[2].xs[2].i_client/regulator      104.7600      0.4    56.5200     48.2400  0.0000  token_bucket_SIGMA3_RATE20_6
+ys[2].xs[2].i_torus_switch         1260.0000      4.4   174.9600   1048.6800  0.0000  torus_switch_X_W2_Y_W2_D_W32_X2_Y2
+ys[2].xs[2].i_torus_switch/u_dor     36.3600      0.1    36.3600      0.0000  0.0000  dor_X_W2_Y_W2_X2_Y2
+ys[2].xs[3].i_client                532.8000      1.9   153.7200    273.6000  0.0000  client_SIGMA3_RATE20_VC_W3_X_W2_Y_W2_X3_Y2_D_W32_N_PACKETS128
+ys[2].xs[3].i_client/regulator      105.4800      0.4    57.6000     47.8800  0.0000  token_bucket_SIGMA3_RATE20_5
+ys[2].xs[3].i_torus_switch         1194.1200      4.2    97.5600   1061.6400  0.0000  torus_switch_X_W2_Y_W2_D_W32_X3_Y2
+ys[2].xs[3].i_torus_switch/u_dor     34.9200      0.1    34.9200      0.0000  0.0000  dor_X_W2_Y_W2_X3_Y2
+ys[3].xs[0].i_client                532.8000      1.9   153.7200    273.6000  0.0000  client_SIGMA3_RATE20_VC_W3_X_W2_Y_W2_X0_Y3_D_W32_N_PACKETS128
+ys[3].xs[0].i_client/regulator      105.4800      0.4    57.6000     47.8800  0.0000  token_bucket_SIGMA3_RATE20_4
+ys[3].xs[0].i_torus_switch         1258.2000      4.4   174.9600   1048.6800  0.0000  torus_switch_X_W2_Y_W2_D_W32_X0_Y3
+ys[3].xs[0].i_torus_switch/u_dor     34.5600      0.1    34.5600      0.0000  0.0000  dor_X_W2_Y_W2_X0_Y3
+ys[3].xs[1].i_client                532.8000      1.9   153.7200    273.6000  0.0000  client_SIGMA3_RATE20_VC_W3_X_W2_Y_W2_X1_Y3_D_W32_N_PACKETS128
+ys[3].xs[1].i_client/regulator      105.4800      0.4    57.6000     47.8800  0.0000  token_bucket_SIGMA3_RATE20_3
+ys[3].xs[1].i_torus_switch         1258.2000      4.4   174.9600   1048.6800  0.0000  torus_switch_X_W2_Y_W2_D_W32_X1_Y3
+ys[3].xs[1].i_torus_switch/u_dor     34.5600      0.1    34.5600      0.0000  0.0000  dor_X_W2_Y_W2_X1_Y3
+ys[3].xs[2].i_client                532.8000      1.9   153.7200    273.6000  0.0000  client_SIGMA3_RATE20_VC_W3_X_W2_Y_W2_X2_Y3_D_W32_N_PACKETS128
+ys[3].xs[2].i_client/regulator      105.4800      0.4    57.6000     47.8800  0.0000  token_bucket_SIGMA3_RATE20_2
+ys[3].xs[2].i_torus_switch         1258.2000      4.4   174.9600   1048.6800  0.0000  torus_switch_X_W2_Y_W2_D_W32_X2_Y3
+ys[3].xs[2].i_torus_switch/u_dor     34.5600      0.1    34.5600      0.0000  0.0000  dor_X_W2_Y_W2_X2_Y3
+ys[3].xs[3].i_client                532.0800      1.9   153.7200    273.6000  0.0000  client_SIGMA3_RATE20_VC_W3_X_W2_Y_W2_X3_Y3_D_W32_N_PACKETS128
+ys[3].xs[3].i_client/regulator      104.7600      0.4    56.5200     48.2400  0.0000  token_bucket_SIGMA3_RATE20_1
+ys[3].xs[3].i_torus_switch         1192.6800      4.2    97.5600   1061.6400  0.0000  torus_switch_X_W2_Y_W2_D_W32_X3_Y3
+ys[3].xs[3].i_torus_switch/u_dor     33.4800      0.1    33.4800      0.0000  0.0000  dor_X_W2_Y_W2_X3_Y3
+--------------------------------  ----------  -------  ---------  ----------  ------  -------------------------------------------------------------
+Total                                                  6248.5202  22164.4801  0.0000
+
+1

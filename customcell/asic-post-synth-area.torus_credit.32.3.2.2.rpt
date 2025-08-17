@@ -1,0 +1,273 @@
+Warning: Design 'torus_credit' has '32' unresolved references. For more detailed information, use the "link" command. (UID-341)
+ 
+****************************************
+Report : area
+Design : torus_credit
+Version: V-2023.12-SP2
+Date   : Fri Aug 15 06:11:57 2025
+****************************************
+
+Library(s) Used:
+
+    tcbn65gplusbc (File: /CMC/kits/tsmc_65nm_libs/tcbn65gplus_200a/TSMCHOME/digital/Front_End/timing_power_noise/NLDM/tcbn65gplus_140b/tcbn65gplusbc.db)
+    low_swing_rx_bc (File: /home/jlc2lam/ece493t34-s25_onchip-interconnect/labs/jlc2lam-lab5/customcell/low_swing_rx_bc.db)
+    torus_xbar_1b_bc (File: /home/jlc2lam/ece493t34-s25_onchip-interconnect/labs/jlc2lam-lab5/customcell/torus_xbar_1b_bc.db)
+    low_swing_tx_bc (File: /home/jlc2lam/ece493t34-s25_onchip-interconnect/labs/jlc2lam-lab5/customcell/low_swing_tx_bc.db)
+
+Number of ports:                        19236
+Number of nets:                        364835
+Number of cells:                       345041
+Number of combinational cells:         229985
+Number of sequential cells:            114256
+Number of macros/black boxes:             576
+Number of buf/inv:                      34880
+Number of references:                      35
+
+Combinational area:             600233.408699
+Buf/Inv area:                     2557.440102
+Noncombinational area:          772790.417206
+Macro/Black Box area:                0.000000
+Net Interconnect area:      undefined  (Wire load has zero net area)
+
+Total cell area:               1373023.825905
+Total area:                 undefined
+
+Information: This design contains black box (unknown) components. (RPT-8)
+
+Hierarchical area distribution
+------------------------------
+
+                                  Global cell area               Local cell area
+                                  ---------------------  -------------------------------- 
+Hierarchical cell                 Absolute      Percent  Combi-       Noncombi-    Black-
+                                  Total         Total    national     national     boxes   Design
+--------------------------------  ------------  -------  -----------  -----------  ------  --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+torus_credit                      1373023.8259    100.0       1.0800       0.0000  0.0000  torus_credit
+ys[0].xs[0].i_client                  532.8000      0.0     153.7200     273.6000  0.0000  client_SIGMA3_RATE20_VC_W3_X_W2_Y_W2_X0_Y0_D_W32_N_PACKETS128
+ys[0].xs[0].i_client/regulator        105.4800      0.0      57.6000      47.8800  0.0000  token_bucket_SIGMA3_RATE20_0
+ys[0].xs[0].i_torus_switch          85281.1216      6.2      24.1200       0.0000  0.0000  torus_switch_credit_VC_W3_X_W2_Y_W2_D_W32_X_MAX4_Y_MAX4_X0_Y0_DEPTH32_I_to_east_rx_noc_if__D_W_32_X_W_2_Y_W_2_VC_W_3I_from_west_tx_noc_if__D_W_32_X_W_2_Y_W_2_VC_W_3I_to_south_rx_noc_if__D_W_32_X_W_2_Y_W_2_VC_W_3I_from_north_tx_noc_if__D_W_32_X_W_2_Y_W_2_VC_W_3
+ys[0].xs[0].i_torus_switch/east_conn_tx     347.7600     0.0    245.1600    102.6000 0.0000 credit_bp_tx_VC_W3_D_W32_X_W2_Y_W2_A_W4_DEPTH32_I_to_rx_noc_if_transmitter_D_W_32_X_W_2_Y_W_2_VC_W_3_31
+ys[0].xs[0].i_torus_switch/north_conn_rx   42286.6808     3.1    188.2800      0.0000 0.0000 credit_bp_rx_VC_W3_D_W32_X_W2_Y_W2_A_W4_DEPTH32_I_from_tx_noc_if_receiver_D_W_32_X_W_2_Y_W_2_VC_W_3_0
+ys[0].xs[0].i_torus_switch/north_conn_rx/gen_vc_logic[0].vc_fifo   14032.8003     1.0   6070.6801   7962.1202 0.0000 fifo32_DEPTH321_WIDTH36_RLATENCY0_0
+ys[0].xs[0].i_torus_switch/north_conn_rx/gen_vc_logic[1].vc_fifo   14032.8003     1.0   6070.6801   7962.1202 0.0000 fifo32_DEPTH321_WIDTH36_RLATENCY0_95
+ys[0].xs[0].i_torus_switch/north_conn_rx/gen_vc_logic[2].vc_fifo   14032.8003     1.0   6070.6801   7962.1202 0.0000 fifo32_DEPTH321_WIDTH36_RLATENCY0_94
+ys[0].xs[0].i_torus_switch/south_conn_tx     347.7600     0.0    245.1600    102.6000 0.0000 credit_bp_tx_VC_W3_D_W32_X_W2_Y_W2_A_W4_DEPTH32_I_to_rx_noc_if_transmitter_D_W_32_X_W_2_Y_W_2_VC_W_3_0
+ys[0].xs[0].i_torus_switch/u_dor_credit       1.0800     0.0      1.0800      0.0000 0.0000 dor_credit_VC_W3_X_W2_Y_W2_D_W32_X0_Y0
+ys[0].xs[0].i_torus_switch/west_conn_rx   42273.7208     3.1    175.3200      0.0000 0.0000 credit_bp_rx_VC_W3_D_W32_X_W2_Y_W2_A_W4_DEPTH32_I_from_tx_noc_if_receiver_D_W_32_X_W_2_Y_W_2_VC_W_3_31
+ys[0].xs[0].i_torus_switch/west_conn_rx/gen_vc_logic[0].vc_fifo   14032.8003     1.0   6070.6801   7962.1202 0.0000 fifo32_DEPTH321_WIDTH36_RLATENCY0_93
+ys[0].xs[0].i_torus_switch/west_conn_rx/gen_vc_logic[1].vc_fifo   14032.8003     1.0   6070.6801   7962.1202 0.0000 fifo32_DEPTH321_WIDTH36_RLATENCY0_92
+ys[0].xs[0].i_torus_switch/west_conn_rx/gen_vc_logic[2].vc_fifo   14032.8003     1.0   6070.6801   7962.1202 0.0000 fifo32_DEPTH321_WIDTH36_RLATENCY0_91
+ys[0].xs[1].i_client                  532.8000      0.0     153.7200     273.6000  0.0000  client_SIGMA3_RATE20_VC_W3_X_W2_Y_W2_X1_Y0_D_W32_N_PACKETS128
+ys[0].xs[1].i_client/regulator        105.4800      0.0      57.6000      47.8800  0.0000  token_bucket_SIGMA3_RATE20_15
+ys[0].xs[1].i_torus_switch          85281.1216      6.2      24.1200       0.0000  0.0000  torus_switch_credit_VC_W3_X_W2_Y_W2_D_W32_X_MAX4_Y_MAX4_X1_Y0_DEPTH32_I_to_east_rx_noc_if__D_W_32_X_W_2_Y_W_2_VC_W_3I_from_west_tx_noc_if__D_W_32_X_W_2_Y_W_2_VC_W_3I_to_south_rx_noc_if__D_W_32_X_W_2_Y_W_2_VC_W_3I_from_north_tx_noc_if__D_W_32_X_W_2_Y_W_2_VC_W_3
+ys[0].xs[1].i_torus_switch/east_conn_tx     347.7600     0.0    245.1600    102.6000 0.0000 credit_bp_tx_VC_W3_D_W32_X_W2_Y_W2_A_W4_DEPTH32_I_to_rx_noc_if_transmitter_D_W_32_X_W_2_Y_W_2_VC_W_3_29
+ys[0].xs[1].i_torus_switch/north_conn_rx   42286.6808     3.1    188.2800      0.0000 0.0000 credit_bp_rx_VC_W3_D_W32_X_W2_Y_W2_A_W4_DEPTH32_I_from_tx_noc_if_receiver_D_W_32_X_W_2_Y_W_2_VC_W_3_30
+ys[0].xs[1].i_torus_switch/north_conn_rx/gen_vc_logic[0].vc_fifo   14032.8003     1.0   6070.6801   7962.1202 0.0000 fifo32_DEPTH321_WIDTH36_RLATENCY0_90
+ys[0].xs[1].i_torus_switch/north_conn_rx/gen_vc_logic[1].vc_fifo   14032.8003     1.0   6070.6801   7962.1202 0.0000 fifo32_DEPTH321_WIDTH36_RLATENCY0_89
+ys[0].xs[1].i_torus_switch/north_conn_rx/gen_vc_logic[2].vc_fifo   14032.8003     1.0   6070.6801   7962.1202 0.0000 fifo32_DEPTH321_WIDTH36_RLATENCY0_88
+ys[0].xs[1].i_torus_switch/south_conn_tx     347.7600     0.0    245.1600    102.6000 0.0000 credit_bp_tx_VC_W3_D_W32_X_W2_Y_W2_A_W4_DEPTH32_I_to_rx_noc_if_transmitter_D_W_32_X_W_2_Y_W_2_VC_W_3_30
+ys[0].xs[1].i_torus_switch/u_dor_credit       1.0800     0.0      1.0800      0.0000 0.0000 dor_credit_VC_W3_X_W2_Y_W2_D_W32_X1_Y0
+ys[0].xs[1].i_torus_switch/west_conn_rx   42273.7208     3.1    175.3200      0.0000 0.0000 credit_bp_rx_VC_W3_D_W32_X_W2_Y_W2_A_W4_DEPTH32_I_from_tx_noc_if_receiver_D_W_32_X_W_2_Y_W_2_VC_W_3_29
+ys[0].xs[1].i_torus_switch/west_conn_rx/gen_vc_logic[0].vc_fifo   14032.8003     1.0   6070.6801   7962.1202 0.0000 fifo32_DEPTH321_WIDTH36_RLATENCY0_87
+ys[0].xs[1].i_torus_switch/west_conn_rx/gen_vc_logic[1].vc_fifo   14032.8003     1.0   6070.6801   7962.1202 0.0000 fifo32_DEPTH321_WIDTH36_RLATENCY0_86
+ys[0].xs[1].i_torus_switch/west_conn_rx/gen_vc_logic[2].vc_fifo   14032.8003     1.0   6070.6801   7962.1202 0.0000 fifo32_DEPTH321_WIDTH36_RLATENCY0_85
+ys[0].xs[2].i_client                  532.8000      0.0     153.7200     273.6000  0.0000  client_SIGMA3_RATE20_VC_W3_X_W2_Y_W2_X2_Y0_D_W32_N_PACKETS128
+ys[0].xs[2].i_client/regulator        105.4800      0.0      57.6000      47.8800  0.0000  token_bucket_SIGMA3_RATE20_14
+ys[0].xs[2].i_torus_switch          85281.1216      6.2      24.1200       0.0000  0.0000  torus_switch_credit_VC_W3_X_W2_Y_W2_D_W32_X_MAX4_Y_MAX4_X2_Y0_DEPTH32_I_to_east_rx_noc_if__D_W_32_X_W_2_Y_W_2_VC_W_3I_from_west_tx_noc_if__D_W_32_X_W_2_Y_W_2_VC_W_3I_to_south_rx_noc_if__D_W_32_X_W_2_Y_W_2_VC_W_3I_from_north_tx_noc_if__D_W_32_X_W_2_Y_W_2_VC_W_3
+ys[0].xs[2].i_torus_switch/east_conn_tx     347.7600     0.0    245.1600    102.6000 0.0000 credit_bp_tx_VC_W3_D_W32_X_W2_Y_W2_A_W4_DEPTH32_I_to_rx_noc_if_transmitter_D_W_32_X_W_2_Y_W_2_VC_W_3_27
+ys[0].xs[2].i_torus_switch/north_conn_rx   42286.6808     3.1    188.2800      0.0000 0.0000 credit_bp_rx_VC_W3_D_W32_X_W2_Y_W2_A_W4_DEPTH32_I_from_tx_noc_if_receiver_D_W_32_X_W_2_Y_W_2_VC_W_3_28
+ys[0].xs[2].i_torus_switch/north_conn_rx/gen_vc_logic[0].vc_fifo   14032.8003     1.0   6070.6801   7962.1202 0.0000 fifo32_DEPTH321_WIDTH36_RLATENCY0_84
+ys[0].xs[2].i_torus_switch/north_conn_rx/gen_vc_logic[1].vc_fifo   14032.8003     1.0   6070.6801   7962.1202 0.0000 fifo32_DEPTH321_WIDTH36_RLATENCY0_83
+ys[0].xs[2].i_torus_switch/north_conn_rx/gen_vc_logic[2].vc_fifo   14032.8003     1.0   6070.6801   7962.1202 0.0000 fifo32_DEPTH321_WIDTH36_RLATENCY0_82
+ys[0].xs[2].i_torus_switch/south_conn_tx     347.7600     0.0    245.1600    102.6000 0.0000 credit_bp_tx_VC_W3_D_W32_X_W2_Y_W2_A_W4_DEPTH32_I_to_rx_noc_if_transmitter_D_W_32_X_W_2_Y_W_2_VC_W_3_28
+ys[0].xs[2].i_torus_switch/u_dor_credit       1.0800     0.0      1.0800      0.0000 0.0000 dor_credit_VC_W3_X_W2_Y_W2_D_W32_X2_Y0
+ys[0].xs[2].i_torus_switch/west_conn_rx   42273.7208     3.1    175.3200      0.0000 0.0000 credit_bp_rx_VC_W3_D_W32_X_W2_Y_W2_A_W4_DEPTH32_I_from_tx_noc_if_receiver_D_W_32_X_W_2_Y_W_2_VC_W_3_27
+ys[0].xs[2].i_torus_switch/west_conn_rx/gen_vc_logic[0].vc_fifo   14032.8003     1.0   6070.6801   7962.1202 0.0000 fifo32_DEPTH321_WIDTH36_RLATENCY0_81
+ys[0].xs[2].i_torus_switch/west_conn_rx/gen_vc_logic[1].vc_fifo   14032.8003     1.0   6070.6801   7962.1202 0.0000 fifo32_DEPTH321_WIDTH36_RLATENCY0_80
+ys[0].xs[2].i_torus_switch/west_conn_rx/gen_vc_logic[2].vc_fifo   14032.8003     1.0   6070.6801   7962.1202 0.0000 fifo32_DEPTH321_WIDTH36_RLATENCY0_79
+ys[0].xs[3].i_client                  532.8000      0.0     153.7200     273.6000  0.0000  client_SIGMA3_RATE20_VC_W3_X_W2_Y_W2_X3_Y0_D_W32_N_PACKETS128
+ys[0].xs[3].i_client/regulator        105.4800      0.0      57.6000      47.8800  0.0000  token_bucket_SIGMA3_RATE20_13
+ys[0].xs[3].i_torus_switch          85281.1216      6.2      24.1200       0.0000  0.0000  torus_switch_credit_VC_W3_X_W2_Y_W2_D_W32_X_MAX4_Y_MAX4_X3_Y0_DEPTH32_I_to_east_rx_noc_if__D_W_32_X_W_2_Y_W_2_VC_W_3I_from_west_tx_noc_if__D_W_32_X_W_2_Y_W_2_VC_W_3I_to_south_rx_noc_if__D_W_32_X_W_2_Y_W_2_VC_W_3I_from_north_tx_noc_if__D_W_32_X_W_2_Y_W_2_VC_W_3
+ys[0].xs[3].i_torus_switch/east_conn_tx     347.7600     0.0    245.1600    102.6000 0.0000 credit_bp_tx_VC_W3_D_W32_X_W2_Y_W2_A_W4_DEPTH32_I_to_rx_noc_if_transmitter_D_W_32_X_W_2_Y_W_2_VC_W_3_25
+ys[0].xs[3].i_torus_switch/north_conn_rx   42286.6808     3.1    188.2800      0.0000 0.0000 credit_bp_rx_VC_W3_D_W32_X_W2_Y_W2_A_W4_DEPTH32_I_from_tx_noc_if_receiver_D_W_32_X_W_2_Y_W_2_VC_W_3_26
+ys[0].xs[3].i_torus_switch/north_conn_rx/gen_vc_logic[0].vc_fifo   14032.8003     1.0   6070.6801   7962.1202 0.0000 fifo32_DEPTH321_WIDTH36_RLATENCY0_78
+ys[0].xs[3].i_torus_switch/north_conn_rx/gen_vc_logic[1].vc_fifo   14032.8003     1.0   6070.6801   7962.1202 0.0000 fifo32_DEPTH321_WIDTH36_RLATENCY0_77
+ys[0].xs[3].i_torus_switch/north_conn_rx/gen_vc_logic[2].vc_fifo   14032.8003     1.0   6070.6801   7962.1202 0.0000 fifo32_DEPTH321_WIDTH36_RLATENCY0_76
+ys[0].xs[3].i_torus_switch/south_conn_tx     347.7600     0.0    245.1600    102.6000 0.0000 credit_bp_tx_VC_W3_D_W32_X_W2_Y_W2_A_W4_DEPTH32_I_to_rx_noc_if_transmitter_D_W_32_X_W_2_Y_W_2_VC_W_3_26
+ys[0].xs[3].i_torus_switch/u_dor_credit       1.0800     0.0      1.0800      0.0000 0.0000 dor_credit_VC_W3_X_W2_Y_W2_D_W32_X3_Y0
+ys[0].xs[3].i_torus_switch/west_conn_rx   42273.7208     3.1    175.3200      0.0000 0.0000 credit_bp_rx_VC_W3_D_W32_X_W2_Y_W2_A_W4_DEPTH32_I_from_tx_noc_if_receiver_D_W_32_X_W_2_Y_W_2_VC_W_3_25
+ys[0].xs[3].i_torus_switch/west_conn_rx/gen_vc_logic[0].vc_fifo   14032.8003     1.0   6070.6801   7962.1202 0.0000 fifo32_DEPTH321_WIDTH36_RLATENCY0_75
+ys[0].xs[3].i_torus_switch/west_conn_rx/gen_vc_logic[1].vc_fifo   14032.8003     1.0   6070.6801   7962.1202 0.0000 fifo32_DEPTH321_WIDTH36_RLATENCY0_74
+ys[0].xs[3].i_torus_switch/west_conn_rx/gen_vc_logic[2].vc_fifo   14032.8003     1.0   6070.6801   7962.1202 0.0000 fifo32_DEPTH321_WIDTH36_RLATENCY0_73
+ys[1].xs[0].i_client                  532.8000      0.0     153.7200     273.6000  0.0000  client_SIGMA3_RATE20_VC_W3_X_W2_Y_W2_X0_Y1_D_W32_N_PACKETS128
+ys[1].xs[0].i_client/regulator        105.4800      0.0      57.6000      47.8800  0.0000  token_bucket_SIGMA3_RATE20_12
+ys[1].xs[0].i_torus_switch          85281.1216      6.2      24.1200       0.0000  0.0000  torus_switch_credit_VC_W3_X_W2_Y_W2_D_W32_X_MAX4_Y_MAX4_X0_Y1_DEPTH32_I_to_east_rx_noc_if__D_W_32_X_W_2_Y_W_2_VC_W_3I_from_west_tx_noc_if__D_W_32_X_W_2_Y_W_2_VC_W_3I_to_south_rx_noc_if__D_W_32_X_W_2_Y_W_2_VC_W_3I_from_north_tx_noc_if__D_W_32_X_W_2_Y_W_2_VC_W_3
+ys[1].xs[0].i_torus_switch/east_conn_tx     347.7600     0.0    245.1600    102.6000 0.0000 credit_bp_tx_VC_W3_D_W32_X_W2_Y_W2_A_W4_DEPTH32_I_to_rx_noc_if_transmitter_D_W_32_X_W_2_Y_W_2_VC_W_3_23
+ys[1].xs[0].i_torus_switch/north_conn_rx   42286.6808     3.1    188.2800      0.0000 0.0000 credit_bp_rx_VC_W3_D_W32_X_W2_Y_W2_A_W4_DEPTH32_I_from_tx_noc_if_receiver_D_W_32_X_W_2_Y_W_2_VC_W_3_24
+ys[1].xs[0].i_torus_switch/north_conn_rx/gen_vc_logic[0].vc_fifo   14032.8003     1.0   6070.6801   7962.1202 0.0000 fifo32_DEPTH321_WIDTH36_RLATENCY0_72
+ys[1].xs[0].i_torus_switch/north_conn_rx/gen_vc_logic[1].vc_fifo   14032.8003     1.0   6070.6801   7962.1202 0.0000 fifo32_DEPTH321_WIDTH36_RLATENCY0_71
+ys[1].xs[0].i_torus_switch/north_conn_rx/gen_vc_logic[2].vc_fifo   14032.8003     1.0   6070.6801   7962.1202 0.0000 fifo32_DEPTH321_WIDTH36_RLATENCY0_70
+ys[1].xs[0].i_torus_switch/south_conn_tx     347.7600     0.0    245.1600    102.6000 0.0000 credit_bp_tx_VC_W3_D_W32_X_W2_Y_W2_A_W4_DEPTH32_I_to_rx_noc_if_transmitter_D_W_32_X_W_2_Y_W_2_VC_W_3_24
+ys[1].xs[0].i_torus_switch/u_dor_credit       1.0800     0.0      1.0800      0.0000 0.0000 dor_credit_VC_W3_X_W2_Y_W2_D_W32_X0_Y1
+ys[1].xs[0].i_torus_switch/west_conn_rx   42273.7208     3.1    175.3200      0.0000 0.0000 credit_bp_rx_VC_W3_D_W32_X_W2_Y_W2_A_W4_DEPTH32_I_from_tx_noc_if_receiver_D_W_32_X_W_2_Y_W_2_VC_W_3_23
+ys[1].xs[0].i_torus_switch/west_conn_rx/gen_vc_logic[0].vc_fifo   14032.8003     1.0   6070.6801   7962.1202 0.0000 fifo32_DEPTH321_WIDTH36_RLATENCY0_69
+ys[1].xs[0].i_torus_switch/west_conn_rx/gen_vc_logic[1].vc_fifo   14032.8003     1.0   6070.6801   7962.1202 0.0000 fifo32_DEPTH321_WIDTH36_RLATENCY0_68
+ys[1].xs[0].i_torus_switch/west_conn_rx/gen_vc_logic[2].vc_fifo   14032.8003     1.0   6070.6801   7962.1202 0.0000 fifo32_DEPTH321_WIDTH36_RLATENCY0_67
+ys[1].xs[1].i_client                  532.8000      0.0     153.7200     273.6000  0.0000  client_SIGMA3_RATE20_VC_W3_X_W2_Y_W2_X1_Y1_D_W32_N_PACKETS128
+ys[1].xs[1].i_client/regulator        105.4800      0.0      57.6000      47.8800  0.0000  token_bucket_SIGMA3_RATE20_11
+ys[1].xs[1].i_torus_switch          85281.1216      6.2      24.1200       0.0000  0.0000  torus_switch_credit_VC_W3_X_W2_Y_W2_D_W32_X_MAX4_Y_MAX4_X1_Y1_DEPTH32_I_to_east_rx_noc_if__D_W_32_X_W_2_Y_W_2_VC_W_3I_from_west_tx_noc_if__D_W_32_X_W_2_Y_W_2_VC_W_3I_to_south_rx_noc_if__D_W_32_X_W_2_Y_W_2_VC_W_3I_from_north_tx_noc_if__D_W_32_X_W_2_Y_W_2_VC_W_3
+ys[1].xs[1].i_torus_switch/east_conn_tx     347.7600     0.0    245.1600    102.6000 0.0000 credit_bp_tx_VC_W3_D_W32_X_W2_Y_W2_A_W4_DEPTH32_I_to_rx_noc_if_transmitter_D_W_32_X_W_2_Y_W_2_VC_W_3_21
+ys[1].xs[1].i_torus_switch/north_conn_rx   42286.6808     3.1    188.2800      0.0000 0.0000 credit_bp_rx_VC_W3_D_W32_X_W2_Y_W2_A_W4_DEPTH32_I_from_tx_noc_if_receiver_D_W_32_X_W_2_Y_W_2_VC_W_3_22
+ys[1].xs[1].i_torus_switch/north_conn_rx/gen_vc_logic[0].vc_fifo   14032.8003     1.0   6070.6801   7962.1202 0.0000 fifo32_DEPTH321_WIDTH36_RLATENCY0_66
+ys[1].xs[1].i_torus_switch/north_conn_rx/gen_vc_logic[1].vc_fifo   14032.8003     1.0   6070.6801   7962.1202 0.0000 fifo32_DEPTH321_WIDTH36_RLATENCY0_65
+ys[1].xs[1].i_torus_switch/north_conn_rx/gen_vc_logic[2].vc_fifo   14032.8003     1.0   6070.6801   7962.1202 0.0000 fifo32_DEPTH321_WIDTH36_RLATENCY0_64
+ys[1].xs[1].i_torus_switch/south_conn_tx     347.7600     0.0    245.1600    102.6000 0.0000 credit_bp_tx_VC_W3_D_W32_X_W2_Y_W2_A_W4_DEPTH32_I_to_rx_noc_if_transmitter_D_W_32_X_W_2_Y_W_2_VC_W_3_22
+ys[1].xs[1].i_torus_switch/u_dor_credit       1.0800     0.0      1.0800      0.0000 0.0000 dor_credit_VC_W3_X_W2_Y_W2_D_W32_X1_Y1
+ys[1].xs[1].i_torus_switch/west_conn_rx   42273.7208     3.1    175.3200      0.0000 0.0000 credit_bp_rx_VC_W3_D_W32_X_W2_Y_W2_A_W4_DEPTH32_I_from_tx_noc_if_receiver_D_W_32_X_W_2_Y_W_2_VC_W_3_21
+ys[1].xs[1].i_torus_switch/west_conn_rx/gen_vc_logic[0].vc_fifo   14032.8003     1.0   6070.6801   7962.1202 0.0000 fifo32_DEPTH321_WIDTH36_RLATENCY0_63
+ys[1].xs[1].i_torus_switch/west_conn_rx/gen_vc_logic[1].vc_fifo   14032.8003     1.0   6070.6801   7962.1202 0.0000 fifo32_DEPTH321_WIDTH36_RLATENCY0_62
+ys[1].xs[1].i_torus_switch/west_conn_rx/gen_vc_logic[2].vc_fifo   14032.8003     1.0   6070.6801   7962.1202 0.0000 fifo32_DEPTH321_WIDTH36_RLATENCY0_61
+ys[1].xs[2].i_client                  532.8000      0.0     153.7200     273.6000  0.0000  client_SIGMA3_RATE20_VC_W3_X_W2_Y_W2_X2_Y1_D_W32_N_PACKETS128
+ys[1].xs[2].i_client/regulator        105.4800      0.0      57.6000      47.8800  0.0000  token_bucket_SIGMA3_RATE20_10
+ys[1].xs[2].i_torus_switch          85281.1216      6.2      24.1200       0.0000  0.0000  torus_switch_credit_VC_W3_X_W2_Y_W2_D_W32_X_MAX4_Y_MAX4_X2_Y1_DEPTH32_I_to_east_rx_noc_if__D_W_32_X_W_2_Y_W_2_VC_W_3I_from_west_tx_noc_if__D_W_32_X_W_2_Y_W_2_VC_W_3I_to_south_rx_noc_if__D_W_32_X_W_2_Y_W_2_VC_W_3I_from_north_tx_noc_if__D_W_32_X_W_2_Y_W_2_VC_W_3
+ys[1].xs[2].i_torus_switch/east_conn_tx     347.7600     0.0    245.1600    102.6000 0.0000 credit_bp_tx_VC_W3_D_W32_X_W2_Y_W2_A_W4_DEPTH32_I_to_rx_noc_if_transmitter_D_W_32_X_W_2_Y_W_2_VC_W_3_19
+ys[1].xs[2].i_torus_switch/north_conn_rx   42286.6808     3.1    188.2800      0.0000 0.0000 credit_bp_rx_VC_W3_D_W32_X_W2_Y_W2_A_W4_DEPTH32_I_from_tx_noc_if_receiver_D_W_32_X_W_2_Y_W_2_VC_W_3_20
+ys[1].xs[2].i_torus_switch/north_conn_rx/gen_vc_logic[0].vc_fifo   14032.8003     1.0   6070.6801   7962.1202 0.0000 fifo32_DEPTH321_WIDTH36_RLATENCY0_60
+ys[1].xs[2].i_torus_switch/north_conn_rx/gen_vc_logic[1].vc_fifo   14032.8003     1.0   6070.6801   7962.1202 0.0000 fifo32_DEPTH321_WIDTH36_RLATENCY0_59
+ys[1].xs[2].i_torus_switch/north_conn_rx/gen_vc_logic[2].vc_fifo   14032.8003     1.0   6070.6801   7962.1202 0.0000 fifo32_DEPTH321_WIDTH36_RLATENCY0_58
+ys[1].xs[2].i_torus_switch/south_conn_tx     347.7600     0.0    245.1600    102.6000 0.0000 credit_bp_tx_VC_W3_D_W32_X_W2_Y_W2_A_W4_DEPTH32_I_to_rx_noc_if_transmitter_D_W_32_X_W_2_Y_W_2_VC_W_3_20
+ys[1].xs[2].i_torus_switch/u_dor_credit       1.0800     0.0      1.0800      0.0000 0.0000 dor_credit_VC_W3_X_W2_Y_W2_D_W32_X2_Y1
+ys[1].xs[2].i_torus_switch/west_conn_rx   42273.7208     3.1    175.3200      0.0000 0.0000 credit_bp_rx_VC_W3_D_W32_X_W2_Y_W2_A_W4_DEPTH32_I_from_tx_noc_if_receiver_D_W_32_X_W_2_Y_W_2_VC_W_3_19
+ys[1].xs[2].i_torus_switch/west_conn_rx/gen_vc_logic[0].vc_fifo   14032.8003     1.0   6070.6801   7962.1202 0.0000 fifo32_DEPTH321_WIDTH36_RLATENCY0_57
+ys[1].xs[2].i_torus_switch/west_conn_rx/gen_vc_logic[1].vc_fifo   14032.8003     1.0   6070.6801   7962.1202 0.0000 fifo32_DEPTH321_WIDTH36_RLATENCY0_56
+ys[1].xs[2].i_torus_switch/west_conn_rx/gen_vc_logic[2].vc_fifo   14032.8003     1.0   6070.6801   7962.1202 0.0000 fifo32_DEPTH321_WIDTH36_RLATENCY0_55
+ys[1].xs[3].i_client                  532.8000      0.0     153.7200     273.6000  0.0000  client_SIGMA3_RATE20_VC_W3_X_W2_Y_W2_X3_Y1_D_W32_N_PACKETS128
+ys[1].xs[3].i_client/regulator        105.4800      0.0      57.6000      47.8800  0.0000  token_bucket_SIGMA3_RATE20_9
+ys[1].xs[3].i_torus_switch          85281.1216      6.2      24.1200       0.0000  0.0000  torus_switch_credit_VC_W3_X_W2_Y_W2_D_W32_X_MAX4_Y_MAX4_X3_Y1_DEPTH32_I_to_east_rx_noc_if__D_W_32_X_W_2_Y_W_2_VC_W_3I_from_west_tx_noc_if__D_W_32_X_W_2_Y_W_2_VC_W_3I_to_south_rx_noc_if__D_W_32_X_W_2_Y_W_2_VC_W_3I_from_north_tx_noc_if__D_W_32_X_W_2_Y_W_2_VC_W_3
+ys[1].xs[3].i_torus_switch/east_conn_tx     347.7600     0.0    245.1600    102.6000 0.0000 credit_bp_tx_VC_W3_D_W32_X_W2_Y_W2_A_W4_DEPTH32_I_to_rx_noc_if_transmitter_D_W_32_X_W_2_Y_W_2_VC_W_3_17
+ys[1].xs[3].i_torus_switch/north_conn_rx   42286.6808     3.1    188.2800      0.0000 0.0000 credit_bp_rx_VC_W3_D_W32_X_W2_Y_W2_A_W4_DEPTH32_I_from_tx_noc_if_receiver_D_W_32_X_W_2_Y_W_2_VC_W_3_18
+ys[1].xs[3].i_torus_switch/north_conn_rx/gen_vc_logic[0].vc_fifo   14032.8003     1.0   6070.6801   7962.1202 0.0000 fifo32_DEPTH321_WIDTH36_RLATENCY0_54
+ys[1].xs[3].i_torus_switch/north_conn_rx/gen_vc_logic[1].vc_fifo   14032.8003     1.0   6070.6801   7962.1202 0.0000 fifo32_DEPTH321_WIDTH36_RLATENCY0_53
+ys[1].xs[3].i_torus_switch/north_conn_rx/gen_vc_logic[2].vc_fifo   14032.8003     1.0   6070.6801   7962.1202 0.0000 fifo32_DEPTH321_WIDTH36_RLATENCY0_52
+ys[1].xs[3].i_torus_switch/south_conn_tx     347.7600     0.0    245.1600    102.6000 0.0000 credit_bp_tx_VC_W3_D_W32_X_W2_Y_W2_A_W4_DEPTH32_I_to_rx_noc_if_transmitter_D_W_32_X_W_2_Y_W_2_VC_W_3_18
+ys[1].xs[3].i_torus_switch/u_dor_credit       1.0800     0.0      1.0800      0.0000 0.0000 dor_credit_VC_W3_X_W2_Y_W2_D_W32_X3_Y1
+ys[1].xs[3].i_torus_switch/west_conn_rx   42273.7208     3.1    175.3200      0.0000 0.0000 credit_bp_rx_VC_W3_D_W32_X_W2_Y_W2_A_W4_DEPTH32_I_from_tx_noc_if_receiver_D_W_32_X_W_2_Y_W_2_VC_W_3_17
+ys[1].xs[3].i_torus_switch/west_conn_rx/gen_vc_logic[0].vc_fifo   14032.8003     1.0   6070.6801   7962.1202 0.0000 fifo32_DEPTH321_WIDTH36_RLATENCY0_51
+ys[1].xs[3].i_torus_switch/west_conn_rx/gen_vc_logic[1].vc_fifo   14032.8003     1.0   6070.6801   7962.1202 0.0000 fifo32_DEPTH321_WIDTH36_RLATENCY0_50
+ys[1].xs[3].i_torus_switch/west_conn_rx/gen_vc_logic[2].vc_fifo   14032.8003     1.0   6070.6801   7962.1202 0.0000 fifo32_DEPTH321_WIDTH36_RLATENCY0_49
+ys[2].xs[0].i_client                  532.8000      0.0     153.7200     273.6000  0.0000  client_SIGMA3_RATE20_VC_W3_X_W2_Y_W2_X0_Y2_D_W32_N_PACKETS128
+ys[2].xs[0].i_client/regulator        105.4800      0.0      57.6000      47.8800  0.0000  token_bucket_SIGMA3_RATE20_8
+ys[2].xs[0].i_torus_switch          85281.1216      6.2      24.1200       0.0000  0.0000  torus_switch_credit_VC_W3_X_W2_Y_W2_D_W32_X_MAX4_Y_MAX4_X0_Y2_DEPTH32_I_to_east_rx_noc_if__D_W_32_X_W_2_Y_W_2_VC_W_3I_from_west_tx_noc_if__D_W_32_X_W_2_Y_W_2_VC_W_3I_to_south_rx_noc_if__D_W_32_X_W_2_Y_W_2_VC_W_3I_from_north_tx_noc_if__D_W_32_X_W_2_Y_W_2_VC_W_3
+ys[2].xs[0].i_torus_switch/east_conn_tx     347.7600     0.0    245.1600    102.6000 0.0000 credit_bp_tx_VC_W3_D_W32_X_W2_Y_W2_A_W4_DEPTH32_I_to_rx_noc_if_transmitter_D_W_32_X_W_2_Y_W_2_VC_W_3_15
+ys[2].xs[0].i_torus_switch/north_conn_rx   42286.6808     3.1    188.2800      0.0000 0.0000 credit_bp_rx_VC_W3_D_W32_X_W2_Y_W2_A_W4_DEPTH32_I_from_tx_noc_if_receiver_D_W_32_X_W_2_Y_W_2_VC_W_3_16
+ys[2].xs[0].i_torus_switch/north_conn_rx/gen_vc_logic[0].vc_fifo   14032.8003     1.0   6070.6801   7962.1202 0.0000 fifo32_DEPTH321_WIDTH36_RLATENCY0_48
+ys[2].xs[0].i_torus_switch/north_conn_rx/gen_vc_logic[1].vc_fifo   14032.8003     1.0   6070.6801   7962.1202 0.0000 fifo32_DEPTH321_WIDTH36_RLATENCY0_47
+ys[2].xs[0].i_torus_switch/north_conn_rx/gen_vc_logic[2].vc_fifo   14032.8003     1.0   6070.6801   7962.1202 0.0000 fifo32_DEPTH321_WIDTH36_RLATENCY0_46
+ys[2].xs[0].i_torus_switch/south_conn_tx     347.7600     0.0    245.1600    102.6000 0.0000 credit_bp_tx_VC_W3_D_W32_X_W2_Y_W2_A_W4_DEPTH32_I_to_rx_noc_if_transmitter_D_W_32_X_W_2_Y_W_2_VC_W_3_16
+ys[2].xs[0].i_torus_switch/u_dor_credit       1.0800     0.0      1.0800      0.0000 0.0000 dor_credit_VC_W3_X_W2_Y_W2_D_W32_X0_Y2
+ys[2].xs[0].i_torus_switch/west_conn_rx   42273.7208     3.1    175.3200      0.0000 0.0000 credit_bp_rx_VC_W3_D_W32_X_W2_Y_W2_A_W4_DEPTH32_I_from_tx_noc_if_receiver_D_W_32_X_W_2_Y_W_2_VC_W_3_15
+ys[2].xs[0].i_torus_switch/west_conn_rx/gen_vc_logic[0].vc_fifo   14032.8003     1.0   6070.6801   7962.1202 0.0000 fifo32_DEPTH321_WIDTH36_RLATENCY0_45
+ys[2].xs[0].i_torus_switch/west_conn_rx/gen_vc_logic[1].vc_fifo   14032.8003     1.0   6070.6801   7962.1202 0.0000 fifo32_DEPTH321_WIDTH36_RLATENCY0_44
+ys[2].xs[0].i_torus_switch/west_conn_rx/gen_vc_logic[2].vc_fifo   14032.8003     1.0   6070.6801   7962.1202 0.0000 fifo32_DEPTH321_WIDTH36_RLATENCY0_43
+ys[2].xs[1].i_client                  532.8000      0.0     153.7200     273.6000  0.0000  client_SIGMA3_RATE20_VC_W3_X_W2_Y_W2_X1_Y2_D_W32_N_PACKETS128
+ys[2].xs[1].i_client/regulator        105.4800      0.0      57.6000      47.8800  0.0000  token_bucket_SIGMA3_RATE20_7
+ys[2].xs[1].i_torus_switch          85281.1216      6.2      24.1200       0.0000  0.0000  torus_switch_credit_VC_W3_X_W2_Y_W2_D_W32_X_MAX4_Y_MAX4_X1_Y2_DEPTH32_I_to_east_rx_noc_if__D_W_32_X_W_2_Y_W_2_VC_W_3I_from_west_tx_noc_if__D_W_32_X_W_2_Y_W_2_VC_W_3I_to_south_rx_noc_if__D_W_32_X_W_2_Y_W_2_VC_W_3I_from_north_tx_noc_if__D_W_32_X_W_2_Y_W_2_VC_W_3
+ys[2].xs[1].i_torus_switch/east_conn_tx     347.7600     0.0    245.1600    102.6000 0.0000 credit_bp_tx_VC_W3_D_W32_X_W2_Y_W2_A_W4_DEPTH32_I_to_rx_noc_if_transmitter_D_W_32_X_W_2_Y_W_2_VC_W_3_13
+ys[2].xs[1].i_torus_switch/north_conn_rx   42286.6808     3.1    188.2800      0.0000 0.0000 credit_bp_rx_VC_W3_D_W32_X_W2_Y_W2_A_W4_DEPTH32_I_from_tx_noc_if_receiver_D_W_32_X_W_2_Y_W_2_VC_W_3_14
+ys[2].xs[1].i_torus_switch/north_conn_rx/gen_vc_logic[0].vc_fifo   14032.8003     1.0   6070.6801   7962.1202 0.0000 fifo32_DEPTH321_WIDTH36_RLATENCY0_42
+ys[2].xs[1].i_torus_switch/north_conn_rx/gen_vc_logic[1].vc_fifo   14032.8003     1.0   6070.6801   7962.1202 0.0000 fifo32_DEPTH321_WIDTH36_RLATENCY0_41
+ys[2].xs[1].i_torus_switch/north_conn_rx/gen_vc_logic[2].vc_fifo   14032.8003     1.0   6070.6801   7962.1202 0.0000 fifo32_DEPTH321_WIDTH36_RLATENCY0_40
+ys[2].xs[1].i_torus_switch/south_conn_tx     347.7600     0.0    245.1600    102.6000 0.0000 credit_bp_tx_VC_W3_D_W32_X_W2_Y_W2_A_W4_DEPTH32_I_to_rx_noc_if_transmitter_D_W_32_X_W_2_Y_W_2_VC_W_3_14
+ys[2].xs[1].i_torus_switch/u_dor_credit       1.0800     0.0      1.0800      0.0000 0.0000 dor_credit_VC_W3_X_W2_Y_W2_D_W32_X1_Y2
+ys[2].xs[1].i_torus_switch/west_conn_rx   42273.7208     3.1    175.3200      0.0000 0.0000 credit_bp_rx_VC_W3_D_W32_X_W2_Y_W2_A_W4_DEPTH32_I_from_tx_noc_if_receiver_D_W_32_X_W_2_Y_W_2_VC_W_3_13
+ys[2].xs[1].i_torus_switch/west_conn_rx/gen_vc_logic[0].vc_fifo   14032.8003     1.0   6070.6801   7962.1202 0.0000 fifo32_DEPTH321_WIDTH36_RLATENCY0_39
+ys[2].xs[1].i_torus_switch/west_conn_rx/gen_vc_logic[1].vc_fifo   14032.8003     1.0   6070.6801   7962.1202 0.0000 fifo32_DEPTH321_WIDTH36_RLATENCY0_38
+ys[2].xs[1].i_torus_switch/west_conn_rx/gen_vc_logic[2].vc_fifo   14032.8003     1.0   6070.6801   7962.1202 0.0000 fifo32_DEPTH321_WIDTH36_RLATENCY0_37
+ys[2].xs[2].i_client                  532.8000      0.0     153.7200     273.6000  0.0000  client_SIGMA3_RATE20_VC_W3_X_W2_Y_W2_X2_Y2_D_W32_N_PACKETS128
+ys[2].xs[2].i_client/regulator        105.4800      0.0      57.6000      47.8800  0.0000  token_bucket_SIGMA3_RATE20_6
+ys[2].xs[2].i_torus_switch          85281.1216      6.2      24.1200       0.0000  0.0000  torus_switch_credit_VC_W3_X_W2_Y_W2_D_W32_X_MAX4_Y_MAX4_X2_Y2_DEPTH32_I_to_east_rx_noc_if__D_W_32_X_W_2_Y_W_2_VC_W_3I_from_west_tx_noc_if__D_W_32_X_W_2_Y_W_2_VC_W_3I_to_south_rx_noc_if__D_W_32_X_W_2_Y_W_2_VC_W_3I_from_north_tx_noc_if__D_W_32_X_W_2_Y_W_2_VC_W_3
+ys[2].xs[2].i_torus_switch/east_conn_tx     347.7600     0.0    245.1600    102.6000 0.0000 credit_bp_tx_VC_W3_D_W32_X_W2_Y_W2_A_W4_DEPTH32_I_to_rx_noc_if_transmitter_D_W_32_X_W_2_Y_W_2_VC_W_3_11
+ys[2].xs[2].i_torus_switch/north_conn_rx   42286.6808     3.1    188.2800      0.0000 0.0000 credit_bp_rx_VC_W3_D_W32_X_W2_Y_W2_A_W4_DEPTH32_I_from_tx_noc_if_receiver_D_W_32_X_W_2_Y_W_2_VC_W_3_12
+ys[2].xs[2].i_torus_switch/north_conn_rx/gen_vc_logic[0].vc_fifo   14032.8003     1.0   6070.6801   7962.1202 0.0000 fifo32_DEPTH321_WIDTH36_RLATENCY0_36
+ys[2].xs[2].i_torus_switch/north_conn_rx/gen_vc_logic[1].vc_fifo   14032.8003     1.0   6070.6801   7962.1202 0.0000 fifo32_DEPTH321_WIDTH36_RLATENCY0_35
+ys[2].xs[2].i_torus_switch/north_conn_rx/gen_vc_logic[2].vc_fifo   14032.8003     1.0   6070.6801   7962.1202 0.0000 fifo32_DEPTH321_WIDTH36_RLATENCY0_34
+ys[2].xs[2].i_torus_switch/south_conn_tx     347.7600     0.0    245.1600    102.6000 0.0000 credit_bp_tx_VC_W3_D_W32_X_W2_Y_W2_A_W4_DEPTH32_I_to_rx_noc_if_transmitter_D_W_32_X_W_2_Y_W_2_VC_W_3_12
+ys[2].xs[2].i_torus_switch/u_dor_credit       1.0800     0.0      1.0800      0.0000 0.0000 dor_credit_VC_W3_X_W2_Y_W2_D_W32_X2_Y2
+ys[2].xs[2].i_torus_switch/west_conn_rx   42273.7208     3.1    175.3200      0.0000 0.0000 credit_bp_rx_VC_W3_D_W32_X_W2_Y_W2_A_W4_DEPTH32_I_from_tx_noc_if_receiver_D_W_32_X_W_2_Y_W_2_VC_W_3_11
+ys[2].xs[2].i_torus_switch/west_conn_rx/gen_vc_logic[0].vc_fifo   14032.8003     1.0   6070.6801   7962.1202 0.0000 fifo32_DEPTH321_WIDTH36_RLATENCY0_33
+ys[2].xs[2].i_torus_switch/west_conn_rx/gen_vc_logic[1].vc_fifo   14032.8003     1.0   6070.6801   7962.1202 0.0000 fifo32_DEPTH321_WIDTH36_RLATENCY0_32
+ys[2].xs[2].i_torus_switch/west_conn_rx/gen_vc_logic[2].vc_fifo   14032.8003     1.0   6070.6801   7962.1202 0.0000 fifo32_DEPTH321_WIDTH36_RLATENCY0_31
+ys[2].xs[3].i_client                  532.8000      0.0     153.7200     273.6000  0.0000  client_SIGMA3_RATE20_VC_W3_X_W2_Y_W2_X3_Y2_D_W32_N_PACKETS128
+ys[2].xs[3].i_client/regulator        105.4800      0.0      57.6000      47.8800  0.0000  token_bucket_SIGMA3_RATE20_5
+ys[2].xs[3].i_torus_switch          85281.1216      6.2      24.1200       0.0000  0.0000  torus_switch_credit_VC_W3_X_W2_Y_W2_D_W32_X_MAX4_Y_MAX4_X3_Y2_DEPTH32_I_to_east_rx_noc_if__D_W_32_X_W_2_Y_W_2_VC_W_3I_from_west_tx_noc_if__D_W_32_X_W_2_Y_W_2_VC_W_3I_to_south_rx_noc_if__D_W_32_X_W_2_Y_W_2_VC_W_3I_from_north_tx_noc_if__D_W_32_X_W_2_Y_W_2_VC_W_3
+ys[2].xs[3].i_torus_switch/east_conn_tx     347.7600     0.0    245.1600    102.6000 0.0000 credit_bp_tx_VC_W3_D_W32_X_W2_Y_W2_A_W4_DEPTH32_I_to_rx_noc_if_transmitter_D_W_32_X_W_2_Y_W_2_VC_W_3_9
+ys[2].xs[3].i_torus_switch/north_conn_rx   42286.6808     3.1    188.2800      0.0000 0.0000 credit_bp_rx_VC_W3_D_W32_X_W2_Y_W2_A_W4_DEPTH32_I_from_tx_noc_if_receiver_D_W_32_X_W_2_Y_W_2_VC_W_3_10
+ys[2].xs[3].i_torus_switch/north_conn_rx/gen_vc_logic[0].vc_fifo   14032.8003     1.0   6070.6801   7962.1202 0.0000 fifo32_DEPTH321_WIDTH36_RLATENCY0_30
+ys[2].xs[3].i_torus_switch/north_conn_rx/gen_vc_logic[1].vc_fifo   14032.8003     1.0   6070.6801   7962.1202 0.0000 fifo32_DEPTH321_WIDTH36_RLATENCY0_29
+ys[2].xs[3].i_torus_switch/north_conn_rx/gen_vc_logic[2].vc_fifo   14032.8003     1.0   6070.6801   7962.1202 0.0000 fifo32_DEPTH321_WIDTH36_RLATENCY0_28
+ys[2].xs[3].i_torus_switch/south_conn_tx     347.7600     0.0    245.1600    102.6000 0.0000 credit_bp_tx_VC_W3_D_W32_X_W2_Y_W2_A_W4_DEPTH32_I_to_rx_noc_if_transmitter_D_W_32_X_W_2_Y_W_2_VC_W_3_10
+ys[2].xs[3].i_torus_switch/u_dor_credit       1.0800     0.0      1.0800      0.0000 0.0000 dor_credit_VC_W3_X_W2_Y_W2_D_W32_X3_Y2
+ys[2].xs[3].i_torus_switch/west_conn_rx   42273.7208     3.1    175.3200      0.0000 0.0000 credit_bp_rx_VC_W3_D_W32_X_W2_Y_W2_A_W4_DEPTH32_I_from_tx_noc_if_receiver_D_W_32_X_W_2_Y_W_2_VC_W_3_9
+ys[2].xs[3].i_torus_switch/west_conn_rx/gen_vc_logic[0].vc_fifo   14032.8003     1.0   6070.6801   7962.1202 0.0000 fifo32_DEPTH321_WIDTH36_RLATENCY0_27
+ys[2].xs[3].i_torus_switch/west_conn_rx/gen_vc_logic[1].vc_fifo   14032.8003     1.0   6070.6801   7962.1202 0.0000 fifo32_DEPTH321_WIDTH36_RLATENCY0_26
+ys[2].xs[3].i_torus_switch/west_conn_rx/gen_vc_logic[2].vc_fifo   14032.8003     1.0   6070.6801   7962.1202 0.0000 fifo32_DEPTH321_WIDTH36_RLATENCY0_25
+ys[3].xs[0].i_client                  532.8000      0.0     153.7200     273.6000  0.0000  client_SIGMA3_RATE20_VC_W3_X_W2_Y_W2_X0_Y3_D_W32_N_PACKETS128
+ys[3].xs[0].i_client/regulator        105.4800      0.0      57.6000      47.8800  0.0000  token_bucket_SIGMA3_RATE20_4
+ys[3].xs[0].i_torus_switch          85281.1216      6.2      24.1200       0.0000  0.0000  torus_switch_credit_VC_W3_X_W2_Y_W2_D_W32_X_MAX4_Y_MAX4_X0_Y3_DEPTH32_I_to_east_rx_noc_if__D_W_32_X_W_2_Y_W_2_VC_W_3I_from_west_tx_noc_if__D_W_32_X_W_2_Y_W_2_VC_W_3I_to_south_rx_noc_if__D_W_32_X_W_2_Y_W_2_VC_W_3I_from_north_tx_noc_if__D_W_32_X_W_2_Y_W_2_VC_W_3
+ys[3].xs[0].i_torus_switch/east_conn_tx     347.7600     0.0    245.1600    102.6000 0.0000 credit_bp_tx_VC_W3_D_W32_X_W2_Y_W2_A_W4_DEPTH32_I_to_rx_noc_if_transmitter_D_W_32_X_W_2_Y_W_2_VC_W_3_7
+ys[3].xs[0].i_torus_switch/north_conn_rx   42286.6808     3.1    188.2800      0.0000 0.0000 credit_bp_rx_VC_W3_D_W32_X_W2_Y_W2_A_W4_DEPTH32_I_from_tx_noc_if_receiver_D_W_32_X_W_2_Y_W_2_VC_W_3_8
+ys[3].xs[0].i_torus_switch/north_conn_rx/gen_vc_logic[0].vc_fifo   14032.8003     1.0   6070.6801   7962.1202 0.0000 fifo32_DEPTH321_WIDTH36_RLATENCY0_24
+ys[3].xs[0].i_torus_switch/north_conn_rx/gen_vc_logic[1].vc_fifo   14032.8003     1.0   6070.6801   7962.1202 0.0000 fifo32_DEPTH321_WIDTH36_RLATENCY0_23
+ys[3].xs[0].i_torus_switch/north_conn_rx/gen_vc_logic[2].vc_fifo   14032.8003     1.0   6070.6801   7962.1202 0.0000 fifo32_DEPTH321_WIDTH36_RLATENCY0_22
+ys[3].xs[0].i_torus_switch/south_conn_tx     347.7600     0.0    245.1600    102.6000 0.0000 credit_bp_tx_VC_W3_D_W32_X_W2_Y_W2_A_W4_DEPTH32_I_to_rx_noc_if_transmitter_D_W_32_X_W_2_Y_W_2_VC_W_3_8
+ys[3].xs[0].i_torus_switch/u_dor_credit       1.0800     0.0      1.0800      0.0000 0.0000 dor_credit_VC_W3_X_W2_Y_W2_D_W32_X0_Y3
+ys[3].xs[0].i_torus_switch/west_conn_rx   42273.7208     3.1    175.3200      0.0000 0.0000 credit_bp_rx_VC_W3_D_W32_X_W2_Y_W2_A_W4_DEPTH32_I_from_tx_noc_if_receiver_D_W_32_X_W_2_Y_W_2_VC_W_3_7
+ys[3].xs[0].i_torus_switch/west_conn_rx/gen_vc_logic[0].vc_fifo   14032.8003     1.0   6070.6801   7962.1202 0.0000 fifo32_DEPTH321_WIDTH36_RLATENCY0_21
+ys[3].xs[0].i_torus_switch/west_conn_rx/gen_vc_logic[1].vc_fifo   14032.8003     1.0   6070.6801   7962.1202 0.0000 fifo32_DEPTH321_WIDTH36_RLATENCY0_20
+ys[3].xs[0].i_torus_switch/west_conn_rx/gen_vc_logic[2].vc_fifo   14032.8003     1.0   6070.6801   7962.1202 0.0000 fifo32_DEPTH321_WIDTH36_RLATENCY0_19
+ys[3].xs[1].i_client                  532.8000      0.0     153.7200     273.6000  0.0000  client_SIGMA3_RATE20_VC_W3_X_W2_Y_W2_X1_Y3_D_W32_N_PACKETS128
+ys[3].xs[1].i_client/regulator        105.4800      0.0      57.6000      47.8800  0.0000  token_bucket_SIGMA3_RATE20_3
+ys[3].xs[1].i_torus_switch          85281.1216      6.2      24.1200       0.0000  0.0000  torus_switch_credit_VC_W3_X_W2_Y_W2_D_W32_X_MAX4_Y_MAX4_X1_Y3_DEPTH32_I_to_east_rx_noc_if__D_W_32_X_W_2_Y_W_2_VC_W_3I_from_west_tx_noc_if__D_W_32_X_W_2_Y_W_2_VC_W_3I_to_south_rx_noc_if__D_W_32_X_W_2_Y_W_2_VC_W_3I_from_north_tx_noc_if__D_W_32_X_W_2_Y_W_2_VC_W_3
+ys[3].xs[1].i_torus_switch/east_conn_tx     347.7600     0.0    245.1600    102.6000 0.0000 credit_bp_tx_VC_W3_D_W32_X_W2_Y_W2_A_W4_DEPTH32_I_to_rx_noc_if_transmitter_D_W_32_X_W_2_Y_W_2_VC_W_3_5
+ys[3].xs[1].i_torus_switch/north_conn_rx   42286.6808     3.1    188.2800      0.0000 0.0000 credit_bp_rx_VC_W3_D_W32_X_W2_Y_W2_A_W4_DEPTH32_I_from_tx_noc_if_receiver_D_W_32_X_W_2_Y_W_2_VC_W_3_6
+ys[3].xs[1].i_torus_switch/north_conn_rx/gen_vc_logic[0].vc_fifo   14032.8003     1.0   6070.6801   7962.1202 0.0000 fifo32_DEPTH321_WIDTH36_RLATENCY0_18
+ys[3].xs[1].i_torus_switch/north_conn_rx/gen_vc_logic[1].vc_fifo   14032.8003     1.0   6070.6801   7962.1202 0.0000 fifo32_DEPTH321_WIDTH36_RLATENCY0_17
+ys[3].xs[1].i_torus_switch/north_conn_rx/gen_vc_logic[2].vc_fifo   14032.8003     1.0   6070.6801   7962.1202 0.0000 fifo32_DEPTH321_WIDTH36_RLATENCY0_16
+ys[3].xs[1].i_torus_switch/south_conn_tx     347.7600     0.0    245.1600    102.6000 0.0000 credit_bp_tx_VC_W3_D_W32_X_W2_Y_W2_A_W4_DEPTH32_I_to_rx_noc_if_transmitter_D_W_32_X_W_2_Y_W_2_VC_W_3_6
+ys[3].xs[1].i_torus_switch/u_dor_credit       1.0800     0.0      1.0800      0.0000 0.0000 dor_credit_VC_W3_X_W2_Y_W2_D_W32_X1_Y3
+ys[3].xs[1].i_torus_switch/west_conn_rx   42273.7208     3.1    175.3200      0.0000 0.0000 credit_bp_rx_VC_W3_D_W32_X_W2_Y_W2_A_W4_DEPTH32_I_from_tx_noc_if_receiver_D_W_32_X_W_2_Y_W_2_VC_W_3_5
+ys[3].xs[1].i_torus_switch/west_conn_rx/gen_vc_logic[0].vc_fifo   14032.8003     1.0   6070.6801   7962.1202 0.0000 fifo32_DEPTH321_WIDTH36_RLATENCY0_15
+ys[3].xs[1].i_torus_switch/west_conn_rx/gen_vc_logic[1].vc_fifo   14032.8003     1.0   6070.6801   7962.1202 0.0000 fifo32_DEPTH321_WIDTH36_RLATENCY0_14
+ys[3].xs[1].i_torus_switch/west_conn_rx/gen_vc_logic[2].vc_fifo   14032.8003     1.0   6070.6801   7962.1202 0.0000 fifo32_DEPTH321_WIDTH36_RLATENCY0_13
+ys[3].xs[2].i_client                  532.8000      0.0     153.7200     273.6000  0.0000  client_SIGMA3_RATE20_VC_W3_X_W2_Y_W2_X2_Y3_D_W32_N_PACKETS128
+ys[3].xs[2].i_client/regulator        105.4800      0.0      57.6000      47.8800  0.0000  token_bucket_SIGMA3_RATE20_2
+ys[3].xs[2].i_torus_switch          85281.1216      6.2      24.1200       0.0000  0.0000  torus_switch_credit_VC_W3_X_W2_Y_W2_D_W32_X_MAX4_Y_MAX4_X2_Y3_DEPTH32_I_to_east_rx_noc_if__D_W_32_X_W_2_Y_W_2_VC_W_3I_from_west_tx_noc_if__D_W_32_X_W_2_Y_W_2_VC_W_3I_to_south_rx_noc_if__D_W_32_X_W_2_Y_W_2_VC_W_3I_from_north_tx_noc_if__D_W_32_X_W_2_Y_W_2_VC_W_3
+ys[3].xs[2].i_torus_switch/east_conn_tx     347.7600     0.0    245.1600    102.6000 0.0000 credit_bp_tx_VC_W3_D_W32_X_W2_Y_W2_A_W4_DEPTH32_I_to_rx_noc_if_transmitter_D_W_32_X_W_2_Y_W_2_VC_W_3_3
+ys[3].xs[2].i_torus_switch/north_conn_rx   42286.6808     3.1    188.2800      0.0000 0.0000 credit_bp_rx_VC_W3_D_W32_X_W2_Y_W2_A_W4_DEPTH32_I_from_tx_noc_if_receiver_D_W_32_X_W_2_Y_W_2_VC_W_3_4
+ys[3].xs[2].i_torus_switch/north_conn_rx/gen_vc_logic[0].vc_fifo   14032.8003     1.0   6070.6801   7962.1202 0.0000 fifo32_DEPTH321_WIDTH36_RLATENCY0_12
+ys[3].xs[2].i_torus_switch/north_conn_rx/gen_vc_logic[1].vc_fifo   14032.8003     1.0   6070.6801   7962.1202 0.0000 fifo32_DEPTH321_WIDTH36_RLATENCY0_11
+ys[3].xs[2].i_torus_switch/north_conn_rx/gen_vc_logic[2].vc_fifo   14032.8003     1.0   6070.6801   7962.1202 0.0000 fifo32_DEPTH321_WIDTH36_RLATENCY0_10
+ys[3].xs[2].i_torus_switch/south_conn_tx     347.7600     0.0    245.1600    102.6000 0.0000 credit_bp_tx_VC_W3_D_W32_X_W2_Y_W2_A_W4_DEPTH32_I_to_rx_noc_if_transmitter_D_W_32_X_W_2_Y_W_2_VC_W_3_4
+ys[3].xs[2].i_torus_switch/u_dor_credit       1.0800     0.0      1.0800      0.0000 0.0000 dor_credit_VC_W3_X_W2_Y_W2_D_W32_X2_Y3
+ys[3].xs[2].i_torus_switch/west_conn_rx   42273.7208     3.1    175.3200      0.0000 0.0000 credit_bp_rx_VC_W3_D_W32_X_W2_Y_W2_A_W4_DEPTH32_I_from_tx_noc_if_receiver_D_W_32_X_W_2_Y_W_2_VC_W_3_3
+ys[3].xs[2].i_torus_switch/west_conn_rx/gen_vc_logic[0].vc_fifo   14032.8003     1.0   6070.6801   7962.1202 0.0000 fifo32_DEPTH321_WIDTH36_RLATENCY0_9
+ys[3].xs[2].i_torus_switch/west_conn_rx/gen_vc_logic[1].vc_fifo   14032.8003     1.0   6070.6801   7962.1202 0.0000 fifo32_DEPTH321_WIDTH36_RLATENCY0_8
+ys[3].xs[2].i_torus_switch/west_conn_rx/gen_vc_logic[2].vc_fifo   14032.8003     1.0   6070.6801   7962.1202 0.0000 fifo32_DEPTH321_WIDTH36_RLATENCY0_7
+ys[3].xs[3].i_client                  532.8000      0.0     153.7200     273.6000  0.0000  client_SIGMA3_RATE20_VC_W3_X_W2_Y_W2_X3_Y3_D_W32_N_PACKETS128
+ys[3].xs[3].i_client/regulator        105.4800      0.0      57.6000      47.8800  0.0000  token_bucket_SIGMA3_RATE20_1
+ys[3].xs[3].i_torus_switch          85281.1216      6.2      24.1200       0.0000  0.0000  torus_switch_credit_VC_W3_X_W2_Y_W2_D_W32_X_MAX4_Y_MAX4_X3_Y3_DEPTH32_I_to_east_rx_noc_if__D_W_32_X_W_2_Y_W_2_VC_W_3I_from_west_tx_noc_if__D_W_32_X_W_2_Y_W_2_VC_W_3I_to_south_rx_noc_if__D_W_32_X_W_2_Y_W_2_VC_W_3I_from_north_tx_noc_if__D_W_32_X_W_2_Y_W_2_VC_W_3
+ys[3].xs[3].i_torus_switch/east_conn_tx     347.7600     0.0    245.1600    102.6000 0.0000 credit_bp_tx_VC_W3_D_W32_X_W2_Y_W2_A_W4_DEPTH32_I_to_rx_noc_if_transmitter_D_W_32_X_W_2_Y_W_2_VC_W_3_1
+ys[3].xs[3].i_torus_switch/north_conn_rx   42286.6808     3.1    188.2800      0.0000 0.0000 credit_bp_rx_VC_W3_D_W32_X_W2_Y_W2_A_W4_DEPTH32_I_from_tx_noc_if_receiver_D_W_32_X_W_2_Y_W_2_VC_W_3_2
+ys[3].xs[3].i_torus_switch/north_conn_rx/gen_vc_logic[0].vc_fifo   14032.8003     1.0   6070.6801   7962.1202 0.0000 fifo32_DEPTH321_WIDTH36_RLATENCY0_6
+ys[3].xs[3].i_torus_switch/north_conn_rx/gen_vc_logic[1].vc_fifo   14032.8003     1.0   6070.6801   7962.1202 0.0000 fifo32_DEPTH321_WIDTH36_RLATENCY0_5
+ys[3].xs[3].i_torus_switch/north_conn_rx/gen_vc_logic[2].vc_fifo   14032.8003     1.0   6070.6801   7962.1202 0.0000 fifo32_DEPTH321_WIDTH36_RLATENCY0_4
+ys[3].xs[3].i_torus_switch/south_conn_tx     347.7600     0.0    245.1600    102.6000 0.0000 credit_bp_tx_VC_W3_D_W32_X_W2_Y_W2_A_W4_DEPTH32_I_to_rx_noc_if_transmitter_D_W_32_X_W_2_Y_W_2_VC_W_3_2
+ys[3].xs[3].i_torus_switch/u_dor_credit       1.0800     0.0      1.0800      0.0000 0.0000 dor_credit_VC_W3_X_W2_Y_W2_D_W32_X3_Y3
+ys[3].xs[3].i_torus_switch/west_conn_rx   42273.7208     3.1    175.3200      0.0000 0.0000 credit_bp_rx_VC_W3_D_W32_X_W2_Y_W2_A_W4_DEPTH32_I_from_tx_noc_if_receiver_D_W_32_X_W_2_Y_W_2_VC_W_3_1
+ys[3].xs[3].i_torus_switch/west_conn_rx/gen_vc_logic[0].vc_fifo   14032.8003     1.0   6070.6801   7962.1202 0.0000 fifo32_DEPTH321_WIDTH36_RLATENCY0_3
+ys[3].xs[3].i_torus_switch/west_conn_rx/gen_vc_logic[1].vc_fifo   14032.8003     1.0   6070.6801   7962.1202 0.0000 fifo32_DEPTH321_WIDTH36_RLATENCY0_2
+ys[3].xs[3].i_torus_switch/west_conn_rx/gen_vc_logic[2].vc_fifo   14032.8003     1.0   6070.6801   7962.1202 0.0000 fifo32_DEPTH321_WIDTH36_RLATENCY0_1
+--------------------------------  ------------  -------  -----------  -----------  ------  --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Total                                                    600233.4087  772790.4172  0.0000
+
+1
